@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="מתמטיקה 806">
+<title>מתמטיקה 806 - לימוד אינטראקטיבי</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='28' fill='%230f172a'/><text x='90' y='125' font-size='110' text-anchor='middle' fill='%2360a5fa' font-family='Arial' font-weight='bold'>π</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsxgraph@1.8.0/distrib/jsxgraph.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:oklch(20% 0.04 250);--bg2:oklch(17% 0.04 250);--card:oklch(28% 0.04 250);--card2:oklch(34% 0.04 250);
+  --text:oklch(96% 0.01 250);--text-muted:oklch(70% 0.03 250);
+  --accent:oklch(70% 0.15 245);--accent-strong:oklch(60% 0.18 245);
+  --success:oklch(75% 0.15 160);--warn:oklch(78% 0.14 80);--danger:oklch(68% 0.18 25);--purple:oklch(70% 0.18 295);
+  --border:oklch(38% 0.03 250);--border-strong:oklch(48% 0.04 250);
+  --radius:12px;--shadow:0 2px 8px rgba(0,0,0,0.3);--focus:0 0 0 3px oklch(70% 0.15 245 / 0.4);
+}
+@media (prefers-color-scheme:light){
+  :root{--bg:oklch(98% 0.005 250);--bg2:oklch(95% 0.01 250);--card:oklch(100% 0 0);--card2:oklch(96% 0.01 250);
+    --text:oklch(20% 0.04 250);--text-muted:oklch(45% 0.03 250);--border:oklch(85% 0.02 250);--border-strong:oklch(65% 0.03 250);--shadow:0 1px 3px rgba(0,0,0,0.08)}
+}
+html,body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Heebo","Assistant",Arial,sans-serif;line-height:1.6;min-height:100vh;font-size:16px}
+body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.container{max-width:1100px;margin:0 auto;padding:0.8rem}
+header{padding:0.8rem 0;border-bottom:1px solid var(--border);margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem}
+h1{font-size:1.25rem;font-weight:600}
+.subtitle{color:var(--text-muted);font-size:0.82rem;margin-top:0.2rem}
+.header-actions{display:flex;gap:0.35rem;align-items:center;flex-wrap:wrap}
+.icon-btn{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:0.4rem 0.65rem;cursor:pointer;color:var(--text);font-size:0.85rem;display:inline-flex;align-items:center;gap:0.25rem;line-height:1;transition:all 0.15s;font-weight:500}
+.icon-btn:hover{border-color:var(--accent);background:var(--card2)}
+.icon-btn.on{background:var(--success);color:#0f172a;border-color:var(--success)}
+.countdown{background:var(--card);padding:0.45rem 0.9rem;border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow);white-space:nowrap;font-size:0.9rem}
+.countdown b{color:var(--accent);font-size:1.2rem;font-weight:700}
+nav{display:flex;gap:0.4rem;margin-bottom:1.2rem;overflow-x:auto;padding:0.3rem 0 0.6rem;scrollbar-width:thin}
+nav::-webkit-scrollbar{height:4px}
+nav::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:2px}
+.tab{padding:0.5rem 1rem;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);cursor:pointer;white-space:nowrap;font-size:0.9rem;color:var(--text);transition:all 0.15s;font-weight:500}
+.tab:hover{background:var(--card2);border-color:var(--border-strong)}
+.tab:focus-visible{outline:none;box-shadow:var(--focus)}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+section{display:none;animation:fade 0.25s ease-out}
+section.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+h2{font-size:1.2rem;margin:1.3rem 0 0.7rem;color:var(--accent);font-weight:600}
+h3{font-size:1rem;margin:0.8rem 0 0.4rem;font-weight:600}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.2rem;margin-bottom:0.8rem;box-shadow:var(--shadow)}
+.formula{background:var(--card2);padding:0.7rem 1rem;border-radius:8px;font-family:"Times New Roman",Georgia,serif;font-size:1.1rem;text-align:center;margin:0.4rem 0;direction:ltr;border:1px solid var(--border)}
+.formula b{color:var(--accent)}
+.formula-row{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem}
+@media(max-width:700px){.formula-row{grid-template-columns:1fr}.container{padding:0.6rem}.tab{padding:0.45rem 0.8rem;font-size:0.85rem}}
+ul,ol{margin-right:1.4rem;margin-top:0.4rem}
+li{margin-bottom:0.3rem}
+table{width:100%;border-collapse:collapse;margin:0.6rem 0;font-family:Georgia,serif;direction:ltr;background:var(--card2);border-radius:8px;overflow:hidden}
+th,td{padding:0.5rem 0.7rem;border:1px solid var(--border);text-align:center;font-size:0.95rem}
+th{background:var(--card);font-weight:600;color:var(--accent)}
+.tip{background:oklch(70% 0.15 245 / 0.12);border-right:3px solid var(--accent);padding:0.6rem 0.9rem;border-radius:8px;margin:0.5rem 0;font-size:0.92rem}
+.warn{background:oklch(78% 0.14 80 / 0.12);border-right:3px solid var(--warn);padding:0.6rem 0.9rem;border-radius:8px;margin:0.5rem 0;font-size:0.92rem}
+.mnemonic{background:oklch(70% 0.18 295 / 0.12);border-right:3px solid var(--purple);padding:0.6rem 0.9rem;border-radius:8px;margin:0.5rem 0;font-size:0.92rem}
+.mnemonic b{color:var(--purple)}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.8rem;margin-bottom:1rem}
+.dash-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow);cursor:pointer;transition:transform 0.15s,border-color 0.15s}
+.dash-card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.dash-card-title{font-size:0.85rem;color:var(--text-muted);margin-bottom:0.4rem}
+.dash-card-value{font-size:1.6rem;font-weight:700;color:var(--accent)}
+.dash-card-sub{font-size:0.8rem;color:var(--text-muted);margin-top:0.3rem}
+.day{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.2rem;margin-bottom:0.8rem;box-shadow:var(--shadow)}
+.day.today{border-color:var(--accent);box-shadow:0 0 0 2px oklch(70% 0.15 245 / 0.25),var(--shadow)}
+.day-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;gap:0.5rem;flex-wrap:wrap}
+.day-title{font-weight:600;font-size:1rem}
+.day-badge{font-size:0.75rem;background:var(--accent);color:#fff;padding:0.2rem 0.65rem;border-radius:20px;font-weight:600}
+.day-badge.physics{background:var(--warn);color:#000}
+.day-badge.exam{background:var(--danger)}
+.day-badge.abroad{background:var(--purple)}
+.day-badge.sprint{background:var(--success);color:#0f172a}
+.task{display:flex;align-items:flex-start;gap:0.6rem;padding:0.4rem 0;cursor:pointer;user-select:none;font-size:0.95rem}
+.task input[type=checkbox]{width:18px;height:18px;cursor:pointer;accent-color:var(--success);margin-top:3px;flex-shrink:0}
+.task.done span{text-decoration:line-through;color:var(--text-muted)}
+.progress-bar{background:var(--card2);height:6px;border-radius:3px;overflow:hidden;margin-top:0.6rem}
+.progress-fill{background:linear-gradient(90deg,var(--success),var(--accent));height:100%;transition:width 0.4s}
+.phase-header{font-weight:700;font-size:1.05rem;color:var(--accent);margin:1.2rem 0 0.5rem;padding-right:0.5rem;border-right:4px solid var(--accent)}
+.phase-header.abroad{color:var(--purple);border-color:var(--purple)}
+.phase-header.sprint{color:var(--success);border-color:var(--success)}
+.deck-picker{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1rem}
+.deck-btn{padding:0.4rem 0.9rem;background:var(--card);border:1px solid var(--border);border-radius:8px;cursor:pointer;color:var(--text);font-size:0.85rem;transition:all 0.15s}
+.deck-btn:hover{background:var(--card2)}
+.deck-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.due-badge{display:inline-block;background:var(--danger);color:#fff;border-radius:10px;padding:0 6px;margin-right:4px;font-size:0.75rem;font-weight:700;min-width:20px}
+.flashcard{background:var(--card);border:2px solid var(--border);border-radius:16px;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1.5rem;font-size:1.15rem;text-align:center;cursor:pointer;user-select:none;line-height:1.7;position:relative;box-shadow:var(--shadow)}
+.flashcard:hover{border-color:var(--accent)}
+.flashcard .label{position:absolute;top:12px;right:16px;font-size:0.7rem;color:var(--text-muted);font-weight:600;letter-spacing:1.5px}
+.flashcard .stats{position:absolute;top:12px;left:16px;font-size:0.7rem;color:var(--text-muted)}
+.flashcard .content{font-size:1.2rem;max-width:100%}
+.flashcard .formula{background:transparent;padding:0;font-size:1.35rem;border:none}
+.fc-controls{display:flex;justify-content:center;align-items:center;margin-top:1rem;gap:0.5rem;flex-wrap:wrap}
+.fc-btn{padding:0.7rem 1.1rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;font-size:0.9rem;font-weight:600;background:var(--card);color:var(--text);flex:1 0 auto;min-width:80px;max-width:130px}
+.fc-btn:hover{transform:translateY(-2px)}
+.fc-btn.again{background:oklch(68% 0.18 25 / 0.15);border-color:var(--danger);color:var(--danger)}
+.fc-btn.hard{background:oklch(78% 0.14 80 / 0.15);border-color:var(--warn);color:var(--warn)}
+.fc-btn.good{background:oklch(70% 0.15 245 / 0.15);border-color:var(--accent);color:var(--accent)}
+.fc-btn.easy{background:oklch(75% 0.15 160 / 0.15);border-color:var(--success);color:var(--success)}
+.fc-btn small{display:block;font-weight:400;font-size:0.7rem;opacity:0.8;margin-top:2px}
+.fc-counter{color:var(--text-muted);font-size:0.85rem;text-align:center;margin-top:0.6rem}
+.fc-flip-btn{padding:0.6rem 2rem;background:var(--accent);color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:1rem;font-weight:600}
+.problem{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.2rem;margin-bottom:1rem;box-shadow:var(--shadow)}
+.problem-title{font-weight:600;color:var(--accent);margin-bottom:0.5rem;font-size:0.95rem}
+.problem-topic{display:inline-block;background:var(--card2);color:var(--text-muted);padding:0.1rem 0.55rem;border-radius:10px;font-size:0.75rem;margin-right:0.4rem}
+.problem-q{margin-bottom:0.7rem;line-height:1.7}
+.show-sol{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:0.45rem 1rem;cursor:pointer;color:var(--text);font-size:0.88rem;font-weight:500}
+.solution{display:none;background:var(--card2);border-right:3px solid var(--success);padding:0.7rem 1rem;margin-top:0.7rem;border-radius:8px;line-height:1.7}
+.solution.show{display:block;animation:fade 0.25s}
+.solution b{color:var(--success)}
+.mock-timer{position:sticky;top:0;background:var(--bg);padding:0.7rem 0;z-index:10;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.mock-timer .time{font-family:monospace;font-size:1.3rem;color:var(--accent)}
+.jxgbox{margin:0.8rem 0;border-radius:8px;border:1px solid var(--border);background:#fff}
+.jxg-readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0.5rem;margin:0.5rem 0;font-family:Georgia,serif;direction:ltr}
+.jxg-readout div{background:var(--card2);padding:0.5rem;border-radius:6px;text-align:center;font-size:0.9rem}
+.jxg-readout b{color:var(--accent);display:block;font-size:1.1rem}
+.filter-row{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.8rem}
+.filter-pill{padding:0.3rem 0.75rem;background:var(--card2);border:1px solid var(--border);border-radius:20px;cursor:pointer;font-size:0.8rem;color:var(--text-muted)}
+.filter-pill.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.reset-btn{background:transparent;border:1px solid var(--border);border-radius:8px;padding:0.4rem 0.8rem;cursor:pointer;color:var(--text-muted);font-size:0.8rem;float:left}
+.reset-btn:hover{border-color:var(--danger);color:var(--danger)}
+sup,sub{font-size:0.7em}
+.green{color:var(--success)} .red{color:var(--danger)} .blue{color:var(--accent)} .amber{color:var(--warn)}
+.kbd{display:inline-block;background:var(--card2);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-family:monospace;font-size:0.8rem}
+hr{border:none;border-top:1px solid var(--border);margin:1rem 0}
+/* ===== LEARN TAB ===== */
+.learn-overview{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:0.5rem;margin-bottom:1.2rem}
+.lov{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:0.6rem;text-align:center;cursor:pointer;transition:all 0.15s}
+.lov:hover{border-color:var(--accent);transform:translateY(-1px)}
+.lov.done{border-color:var(--success);background:oklch(75% 0.15 160 / 0.08)}
+.lov-icon{font-size:1.4rem}
+.lov-name{font-size:0.72rem;color:var(--text-muted);margin-top:0.2rem;line-height:1.3;font-weight:500}
+.lov-status{font-size:0.65rem;font-weight:700;margin-top:0.2rem;color:var(--text-muted)}
+.lov.done .lov-status{color:var(--success)}
+.lcard{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:0.8rem;box-shadow:var(--shadow);overflow:hidden}
+.lcard.done{border-color:var(--success)}
+.lcard-header{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;cursor:pointer;user-select:none;transition:background 0.15s;gap:0.5rem}
+.lcard-header:hover{background:var(--card2)}
+.lcard-title{display:flex;align-items:center;gap:0.6rem;font-weight:600;font-size:1rem;flex:1;min-width:0}
+.lcard-icon{font-size:1.3rem;flex-shrink:0}
+.lcard-right{display:flex;align-items:center;gap:0.5rem;flex-shrink:0}
+.lcard-status{font-size:0.7rem;padding:0.15rem 0.5rem;border-radius:10px;font-weight:700;background:var(--card2);color:var(--text-muted)}
+.lcard-status.done{background:oklch(75% 0.15 160 / 0.25);color:var(--success)}
+.lcard-arr{font-size:0.85rem;color:var(--text-muted);transition:transform 0.2s}
+.lcard-arr.open{transform:rotate(180deg)}
+.lbody{display:none;padding:0 1.2rem 1.2rem;border-top:1px solid var(--border)}
+.lbody.open{display:block;animation:fade 0.2s}
+.lgoal{background:oklch(70% 0.15 245 / 0.1);border-right:3px solid var(--accent);padding:0.7rem 0.9rem;border-radius:8px;margin:0.9rem 0;font-size:0.9rem}
+.lgoal-title{font-weight:700;color:var(--accent);margin-bottom:0.3rem;font-size:0.85rem}
+.lgoal ul{margin-right:1.2rem;margin-top:0.3rem}
+.lsub{font-weight:700;color:var(--accent);margin:1.2rem 0 0.5rem;font-size:0.95rem;display:flex;align-items:center;gap:0.4rem;border-bottom:1px solid var(--border);padding-bottom:0.3rem}
+.lex{background:var(--card2);border-radius:8px;padding:0.8rem 1rem;margin:0.6rem 0;border-right:3px solid var(--accent)}
+.lex-title{font-weight:700;font-size:0.85rem;margin-bottom:0.5rem;color:var(--accent)}
+.lex-step{margin:0.3rem 0;padding-right:0.5rem}
+.lex-ans{color:var(--success);font-weight:700}
+.lcheck{background:oklch(70% 0.18 295 / 0.1);border:1px solid oklch(70% 0.18 295 / 0.3);border-radius:8px;padding:0.8rem 1rem;margin-top:0.8rem}
+.lcheck-title{font-weight:700;color:var(--purple);font-size:0.85rem;margin-bottom:0.4rem}
+.lcheck-ans{display:none;margin-top:0.6rem;padding-top:0.6rem;border-top:1px solid oklch(70% 0.18 295 / 0.3);color:var(--success);font-weight:600}
+.lcheck-ans.show{display:block;animation:fade 0.2s}
+.lcheck-btn{background:transparent;border:1px solid var(--purple);color:var(--purple);border-radius:6px;padding:0.3rem 0.8rem;cursor:pointer;font-size:0.8rem;font-weight:600;margin-top:0.4rem}
+.ldone-row{display:flex;align-items:center;gap:0.6rem;margin-top:1.2rem;padding-top:0.8rem;border-top:1px solid var(--border);font-size:0.9rem;cursor:pointer;color:var(--text-muted)}
+.ldone-row input{width:20px;height:20px;accent-color:var(--success);cursor:pointer}
+.ldone-row.checked{color:var(--success);font-weight:600}
+.lsvg{display:block;margin:0.8rem auto;max-width:300px;width:100%}
+.lwhy{font-style:italic;color:var(--text-muted);margin:0.5rem 0;font-size:0.92rem}
+/* Toast */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--card);color:var(--text);padding:0.8rem 1.4rem;border-radius:8px;border:1px solid var(--accent);box-shadow:0 4px 20px rgba(0,0,0,0.4);z-index:9999;font-size:0.9rem;opacity:0;transition:opacity 0.3s,transform 0.3s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-10px)}
+.toast.success{border-color:var(--success)}
+.toast.error{border-color:var(--danger)}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div>
+    <h1>🎓 מתמטיקה 806</h1>
+    <div class="subtitle">מבחן ב-10.6.2026 · טריגו + מעגל + חדו"א</div>
+  </div>
+  <div class="header-actions">
+    <button id="wl-btn" class="icon-btn" onclick="toggleWakeLock()" title="שמור מסך דולק">☀️</button>
+    <button class="icon-btn" onclick="shareProgress()" title="שתף התקדמות">📤</button>
+    <button class="icon-btn" onclick="exportProgress()" title="הורד התקדמות JSON">💾 שמור</button>
+    <label class="icon-btn" title="טען התקדמות מ-JSON">📂 טען<input type="file" accept=".json,application/json" style="display:none" onchange="importProgress(event)"></label>
+    <div class="countdown" id="countdown">טוען...</div>
+  </div>
+</header>
+
+<nav>
+  <button class="tab active" data-tab="dashboard">🏠 דשבורד</button>
+  <button class="tab" data-tab="learn">📖 לימוד</button>
+  <button class="tab" data-tab="plan">📅 תוכנית</button>
+  <button class="tab" data-tab="cheatsheet">📋 נוסחאות</button>
+  <button class="tab" data-tab="flashcards">🎴 כרטיסיות</button>
+  <button class="tab" data-tab="practice">✏️ תרגול</button>
+  <button class="tab" data-tab="interactive">🔵 ויזואלי</button>
+  <button class="tab" data-tab="mockexam">⏱️ הדמיה</button>
+</nav>
+
+<section id="dashboard" class="active">
+  <div class="dash-grid">
+    <div class="dash-card" onclick="switchTab('plan')"><div class="dash-card-title">📅 ימים למבחן</div><div class="dash-card-value" id="dash-days">-</div><div class="dash-card-sub">10.6 - יום המבחן</div></div>
+    <div class="dash-card" onclick="switchTab('flashcards')"><div class="dash-card-title">🎴 כרטיסיות לחזרה</div><div class="dash-card-value" id="dash-due">-</div><div class="dash-card-sub">לפי SM-2 - תזמון אופטימלי</div></div>
+    <div class="dash-card" onclick="switchTab('plan')"><div class="dash-card-title">✅ משימות</div><div class="dash-card-value" id="dash-progress">-</div><div class="dash-card-sub">הושלמו מתוך כלל</div></div>
+    <div class="dash-card" onclick="switchTab('learn')"><div class="dash-card-title">📖 נושאים שנלמדו</div><div class="dash-card-value" id="dash-lessons">-</div><div class="dash-card-sub">8 נושאים בסך הכל</div></div>
+  </div>
+  <div class="card"><h3>🎯 משימות היום</h3><div id="today-tasks"></div></div>
+  <div class="card"><h3>🚀 התחלה מהירה</h3>
+    <ul>
+      <li><b>חדש כאן?</b> התחל ב-📖 <a href="#" onclick="switchTab('learn');return false" style="color:var(--accent)">לימוד</a> — שיעורים מסבירים את החומר מאפס.</li>
+      <li><b>יודע את החומר?</b> דלג ל-🎴 <a href="#" onclick="switchTab('flashcards');return false" style="color:var(--accent)">כרטיסיות</a> (SM-2 בוחר מה צריך לחזור).</li>
+      <li><b>רוצה להתאמן?</b> ✏️ <a href="#" onclick="switchTab('practice');return false" style="color:var(--accent)">תרגול</a> עם 27 בעיות.</li>
+      <li><b>כפתורי שמירה למעלה</b> — 💾 שמור JSON של ההתקדמות, 📂 טען בכל מכשיר אחר.</li>
+    </ul>
+  </div>
+  <div class="card"><h3>📲 התקנה לטלפון</h3>
+    <ul>
+      <li><b>iPhone (Safari):</b> כפתור Share ⬆ → "הוסף למסך הבית" → ייווצר אייקון של אפליקציה.</li>
+      <li><b>Android (Chrome):</b> תפריט ⋮ → "התקן אפליקציה".</li>
+      <li>אחרי התקנה: עובד offline (כל הקבצים נשמרים במכשיר).</li>
+    </ul>
+  </div>
+</section>
+
+<section id="learn">
+  <h2>📖 לימוד החומר מאפס</h2>
+  <div class="tip">לחץ על נושא כדי לפתוח את השיעור. אחרי שהבנת — סמן "סיימתי" כדי לעקוב אחרי ההתקדמות.</div>
+  <div class="learn-overview" id="learn-overview"></div>
+
+  <div class="lcard" id="lcard-1">
+    <div class="lcard-header" onclick="toggleLesson(1)">
+      <div class="lcard-title"><span class="lcard-icon">📐</span>1. משולש ישר זווית - SOH-CAH-TOA</div>
+      <div class="lcard-right"><span class="lcard-status" id="lstatus-1">חדש</span><span class="lcard-arr" id="larr-1">▼</span></div>
+    </div>
+    <div class="lbody" id="lbody-1">
+      <div class="lgoal"><div class="lgoal-title">🎯 מה תלמד כאן</div>
+        <ul><li>מה הם sin, cos, tan ואיך מחשבים אותם</li><li>ערכים מיוחדים בעל פה (30°, 45°, 60°)</li><li>איך לפתור בעיה מהמבחן באמצעות זה</li></ul>
+      </div>
+
+      <div class="lsub">🤔 למה זה עובד</div>
+      <p>במשולש ישר זווית, כל הצלעות יחסיות זו לזו לפי הזוויות. <b>זה אומר שלכל זווית α יש שלושה יחסים שתמיד נשמרים</b> — לא משנה כמה גדול המשולש. אלה הם sin, cos, tan.</p>
+
+      <svg class="lsvg" viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="20,150 220,150 220,30" fill="rgba(96,165,250,0.15)" stroke="#60a5fa" stroke-width="2"/>
+        <polyline points="208,150 208,138 220,138" fill="none" stroke="#60a5fa" stroke-width="1.5"/>
+        <path d="M 50,150 A 30,30 0 0 0 37,128" fill="none" stroke="#fbbf24" stroke-width="2"/>
+        <text x="55" y="143" fill="#fbbf24" font-size="16" font-family="Arial" font-weight="bold">α</text>
+        <text x="120" y="170" text-anchor="middle" fill="#fbbf24" font-size="13" font-family="Arial">ליד (b)</text>
+        <text x="226" y="95" fill="#34d399" font-size="13" font-family="Arial">מול (a)</text>
+        <text x="105" y="82" fill="#f87171" font-size="13" font-family="Arial" transform="rotate(-31 105 82)">יתר (c)</text>
+        <text x="6" y="158" fill="#94a3b8" font-size="11" font-family="Arial">A</text>
+        <text x="226" y="160" fill="#94a3b8" font-size="11" font-family="Arial">B</text>
+        <text x="226" y="28" fill="#94a3b8" font-size="11" font-family="Arial">C</text>
+      </svg>
+
+      <div class="lsub">📏 הגדרות</div>
+      <div class="formula-row">
+        <div class="formula"><b>sin α</b> = מול / יתר</div>
+        <div class="formula"><b>cos α</b> = ליד / יתר</div>
+        <div class="formula"><b>tan α</b> = מול / ליד</div>
+        <div class="formula"><b>פיתגורס:</b> a² + b² = c²</div>
+      </div>
+      <div class="mnemonic"><b>SOH-CAH-TOA:</b><br><b>S</b>in = <b>O</b>pposite/<b>H</b>ypotenuse<br><b>C</b>os = <b>A</b>djacent/<b>H</b>ypotenuse<br><b>T</b>an = <b>O</b>pposite/<b>A</b>djacent</div>
+
+      <div class="lsub">🔢 ערכים מיוחדים (חובה בעל פה)</div>
+      <table>
+        <tr><th>α</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th></tr>
+        <tr><td><b>sin</b></td><td>0</td><td>1/2</td><td>√2/2</td><td>√3/2</td><td>1</td></tr>
+        <tr><td><b>cos</b></td><td>1</td><td>√3/2</td><td>√2/2</td><td>1/2</td><td>0</td></tr>
+        <tr><td><b>tan</b></td><td>0</td><td>√3/3</td><td>1</td><td>√3</td><td>—</td></tr>
+      </table>
+      <div class="mnemonic"><b>טריק זכירה:</b> שורת sin = √0/2, √1/2, √2/2, √3/2, √4/2. שורת cos הפוכה (4,3,2,1,0). tan=sin/cos.</div>
+
+      <div class="lex"><div class="lex-title">📝 דוגמה פתורה</div>
+        <p><b>שאלה:</b> במשולש ישר זווית, היתר = 10, זווית α = 30°. מצא את הניצב שמול הזווית.</p>
+        <div class="lex-step"><b>שלב 1:</b> זהוי — "מול α" וגם "יתר" → משתמשים ב-sin.</div>
+        <div class="lex-step"><b>שלב 2:</b> כתיבת המשוואה: sin 30° = מול / 10</div>
+        <div class="lex-step"><b>שלב 3:</b> מציבים sin 30° = 1/2 → 1/2 = מול / 10</div>
+        <div class="lex-step"><b>שלב 4:</b> פותרים: מול = 10 × 1/2 = <span class="lex-ans">5</span></div>
+      </div>
+
+      <div class="lcheck"><div class="lcheck-title">🧠 בדוק את עצמך</div>
+        <div class="lcheck-q">היתר = 8, α = 45°. מצא את שני הניצבות.</div>
+        <button class="lcheck-btn" onclick="this.nextElementSibling.classList.toggle('show')">הצג פתרון</button>
+        <div class="lcheck-ans">sin 45° = √2/2. ניצב = 8 × √2/2 = <b>4√2 ≈ 5.66</b>. שתי הניצבות שוות (כי הזווית השנייה גם 45°).</div>
+      </div>
+
+      <label class="ldone-row" onclick="markLessonDone(1, this)"><input type="checkbox" id="ldone-1"><span>סיימתי ללמוד את הנושא הזה</span></label>
+    </div>
+  </div>
+
+  <div class="lcard" id="lcard-2">
+    <div class="lcard-header" onclick="toggleLesson(2)">
+      <div class="lcard-title"><span class="lcard-icon">📜</span>2. זהויות טריגונומטריות</div>
+      <div class="lcard-right"><span class="lcard-status" id="lstatus-2">חדש</span><span class="lcard-arr" id="larr-2">▼</span></div>
+    </div>
+    <div class="lbody" id="lbody-2">
+      <div class="lgoal"><div class="lgoal-title">🎯 מה תלמד כאן</div>
+        <ul><li>הזהות הבסיסית sin²α + cos²α = 1 ומאיפה היא באה</li><li>חוקי ASTC — מתי sin/cos/tan חיוביים</li><li>נוסחאות סכום/הפרש וזווית כפולה</li></ul>
+      </div>
+
+      <div class="lsub">🤔 הזהות הבסיסית — מאיפה היא באה</div>
+      <p>במעגל יחידה (רדיוס = 1), כל נקודה P על המעגל ניתנת לתיאור כ-<b>(cos α, sin α)</b>. לפי פיתגורס, המרחק מהמרכז = 1, ולכן:</p>
+      <div class="formula"><b>sin²α + cos²α = 1</b></div>
+      <p class="lwhy">זוהי הזהות החשובה ביותר. כל שאר הזהויות נגזרות ממנה.</p>
+
+      <div class="lsub">🔗 זהויות יסוד נוספות</div>
+      <div class="formula-row">
+        <div class="formula">tan α = sin α / cos α</div>
+        <div class="formula">cot α = cos α / sin α</div>
+        <div class="formula">1 + tan²α = 1/cos²α</div>
+        <div class="formula">1 + cot²α = 1/sin²α</div>
+      </div>
+
+      <div class="lsub">🔵 מעגל היחידה - חוק ASTC</div>
+      <svg class="lsvg" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+        <line x1="20" y1="120" x2="220" y2="120" stroke="#475569" stroke-width="1"/>
+        <line x1="120" y1="20" x2="120" y2="220" stroke="#475569" stroke-width="1"/>
+        <circle cx="120" cy="120" r="90" fill="none" stroke="#60a5fa" stroke-width="2"/>
+        <text x="160" y="75" fill="#34d399" font-size="14" font-weight="bold" font-family="Arial">I</text>
+        <text x="165" y="92" fill="#34d399" font-size="11" font-family="Arial">All +</text>
+        <text x="65" y="75" fill="#60a5fa" font-size="14" font-weight="bold" font-family="Arial">II</text>
+        <text x="58" y="92" fill="#60a5fa" font-size="11" font-family="Arial">Sin +</text>
+        <text x="60" y="160" fill="#fbbf24" font-size="14" font-weight="bold" font-family="Arial">III</text>
+        <text x="58" y="178" fill="#fbbf24" font-size="11" font-family="Arial">Tan +</text>
+        <text x="160" y="160" fill="#a855f7" font-size="14" font-weight="bold" font-family="Arial">IV</text>
+        <text x="160" y="178" fill="#a855f7" font-size="11" font-family="Arial">Cos +</text>
+        <text x="222" y="116" fill="#94a3b8" font-size="11" font-family="Arial">0°</text>
+        <text x="115" y="16" fill="#94a3b8" font-size="11" font-family="Arial">90°</text>
+        <text x="3" y="116" fill="#94a3b8" font-size="11" font-family="Arial">180°</text>
+        <text x="105" y="235" fill="#94a3b8" font-size="11" font-family="Arial">270°</text>
+      </svg>
+      <div class="mnemonic"><b>ASTC = "All Students Take Calculus"</b><br>I (0°-90°): <b>A</b>ll חיובי · II (90°-180°): <b>S</b>in חיובי · III (180°-270°): <b>T</b>an חיובי · IV (270°-360°): <b>C</b>os חיובי</div>
+
+      <div class="lsub">🔄 נוסחאות צמצום</div>
+      <table>
+        <tr><th>זווית</th><th>sin</th><th>cos</th><th>tan</th></tr>
+        <tr><td>180°-α (Q II)</td><td>+sin α</td><td>-cos α</td><td>-tan α</td></tr>
+        <tr><td>180°+α (Q III)</td><td>-sin α</td><td>-cos α</td><td>+tan α</td></tr>
+        <tr><td>360°-α (Q IV)</td><td>-sin α</td><td>+cos α</td><td>-tan α</td></tr>
+        <tr><td>-α</td><td>-sin α</td><td>+cos α</td><td>-tan α</td></tr>
+        <tr><td>90°-α</td><td>cos α</td><td>sin α</td><td>cot α</td></tr>
+      </table>
+
+      <div class="lsub">➕ סכום, הפרש וזווית כפולה</div>
+      <div class="formula">sin(α ± β) = sin α cos β ± cos α sin β</div>
+      <div class="formula">cos(α ± β) = cos α cos β ∓ sin α sin β</div>
+      <div class="warn">⚠️ <b>שים לב:</b> סימן ב-cos הפוך מהסימן בשאלה!</div>
+      <div class="formula">sin 2α = 2 sin α cos α</div>
+      <div class="formula">cos 2α = cos²α - sin²α = 2cos²α - 1 = 1 - 2sin²α</div>
+
+      <div class="lex"><div class="lex-title">📝 דוגמה פתורה</div>
+        <p><b>שאלה:</b> נתון sin α = 3/5 ו-α בעל זווית חדה. מצא cos α, tan α, ו-sin 2α.</p>
+        <div class="lex-step"><b>שלב 1:</b> שימוש בזהות: sin²α + cos²α = 1 → (3/5)² + cos²α = 1 → cos²α = 16/25</div>
+        <div class="lex-step"><b>שלב 2:</b> α חדה → cos חיובי → <span class="lex-ans">cos α = 4/5</span></div>
+        <div class="lex-step"><b>שלב 3:</b> tan α = sin/cos = (3/5)/(4/5) = <span class="lex-ans">3/4</span></div>
+        <div class="lex-step"><b>שלב 4:</b> sin 2α = 2 sin α cos α = 2 × (3/5) × (4/5) = <span class="lex-ans">24/25</span></div>
+      </div>
+
+      <div class="lcheck"><div class="lcheck-title">🧠 בדוק את עצמך</div>
+        <div class="lcheck-q">נתון sin α = 5/13, α חדה. מצא cos 2α.</div>
+        <button class="lcheck-btn" onclick="this.nextElementSibling.classList.toggle('show')">הצג פתרון</button>
+        <div class="lcheck-ans">משתמשים ב-cos 2α = 1 - 2sin²α = 1 - 2(25/169) = 1 - 50/169 = <b>119/169</b></div>
+      </div>
+
+      <label class="ldone-row" onclick="markLessonDone(2, this)"><input type="checkbox" id="ldone-2"><span>סיימתי ללמוד את הנושא הזה</span></label>
+    </div>
+  </div>
+
+  <div class="lcard" id="lcard-3">
+    <div class="lcard-header" onclick="toggleLesson(3)">
+      <div class="lcard-title"><span class="lcard-icon">🔓</span>3. משוואות טריגונומטריות</div>
+      <div class="lcard-right"><span class="lcard-status" id="lstatus-3">חדש</span><span class="lcard-arr" id="larr-3">▼</span></div>
+    </div>
+    <div class="lbody" id="lbody-3">
+      <div class="lgoal"><div class="lgoal-title">🎯 מה תלמד כאן</div>
+        <ul><li>למה למשוואות טריגונומטריות יש אינסוף פתרונות</li><li>נוסחאות הפתרון הכללי לכל סוגי המשוואות</li><li>איך לפתור בתחום נתון</li></ul>
+      </div>
+
+      <div class="lsub">🤔 למה אינסוף פתרונות?</div>
+      <p>הפונקציות sin ו-cos הן <b>מחזוריות</b> — חוזרות על עצמן כל 360°. tan חוזרת כל 180°. לכן אם sin x = 1/2 ב-x=30°, היא גם 1/2 ב-x=30°+360°, ב-x=30°+720°, וכן הלאה.</p>
+      <p class="lwhy">לכן בכל פתרון מוסיפים <b>+360°k</b> (או +180°k ל-tan), כאשר k = מספר שלם כלשהו.</p>
+
+      <div class="lsub">📋 פתרון כללי</div>
+      <table>
+        <tr><th>משוואה</th><th>פתרון כללי</th></tr>
+        <tr><td>sin x = sin α</td><td>x = α + 360°k <b>או</b> x = 180°-α + 360°k</td></tr>
+        <tr><td>cos x = cos α</td><td>x = ±α + 360°k</td></tr>
+        <tr><td>tan x = tan α</td><td>x = α + 180°k</td></tr>
+      </table>
+
+      <div class="lsub">🔄 ערכי בסיס שכדאי לזכור</div>
+      <div class="formula-row">
+        <div class="formula">sin x = 0 → x = 180°k</div>
+        <div class="formula">sin x = 1 → x = 90° + 360°k</div>
+        <div class="formula">cos x = 0 → x = 90° + 180°k</div>
+        <div class="formula">cos x = 1 → x = 360°k</div>
+      </div>
+
+      <div class="lsub">📐 רדיאנים (פעמים חייבים)</div>
+      <table>
+        <tr><th>מעלות</th><td>30°</td><td>45°</td><td>60°</td><td>90°</td><td>180°</td><td>360°</td></tr>
+        <tr><th>רדיאנים</th><td>π/6</td><td>π/4</td><td>π/3</td><td>π/2</td><td>π</td><td>2π</td></tr>
+      </table>
+      <div class="mnemonic"><b>המרה:</b> מעלות × π/180 = רדיאנים · רדיאנים × 180/π = מעלות</div>
+
+      <div class="lex"><div class="lex-title">📝 דוגמה פתורה</div>
+        <p><b>שאלה:</b> פתור 2 sin x = √2 בתחום [0°, 360°].</p>
+        <div class="lex-step"><b>שלב 1:</b> מבודדים sin x: sin x = √2/2</div>
+        <div class="lex-step"><b>שלב 2:</b> זה ערך מיוחד → α = 45°</div>
+        <div class="lex-step"><b>שלב 3:</b> פתרון כללי: x = 45° + 360°k <b>או</b> x = 180°-45° + 360°k = 135° + 360°k</div>
+        <div class="lex-step"><b>שלב 4:</b> בתחום [0°, 360°]: <span class="lex-ans">x = 45° או x = 135°</span></div>
+      </div>
+
+      <div class="lcheck"><div class="lcheck-title">🧠 בדוק את עצמך</div>
+        <div class="lcheck-q">פתור cos x = -1/2 בתחום [0°, 360°].</div>
+        <button class="lcheck-btn" onclick="this.nextElementSibling.classList.toggle('show')">הצג פתרון</button>
+        <div class="lcheck-ans">cos x = -1/2 → α = 120° (כי cos 120° = -1/2). פתרון כללי: x = ±120° + 360°k. בתחום: <b>x = 120° או x = 240°</b> (240° = -120° + 360°).</div>
+      </div>
+
+      <label class="ldone-row" onclick="markLessonDone(3, this)"><input type="checkbox" id="ldone-3"><span>סיימתי ללמוד את הנושא הזה</span></label>
+    </div>
+  </div>
+
+  <div class="lcard" id="lcard-4">
+    <div class="lcard-header" onclick="toggleLesson(4)">
+      <div class="lcard-title"><span class="lcard-icon">🔺</span>4. טריגונומטריה במישור (משולשים כלליים)</div>
+      <div class="lcard-right"><span class="lcard-status" id="lstatus-4">חדש</span><span class="lcard-arr" id="larr-4">▼</span></div>
+    </div>
+    <div class="lbody" id="lbody-4">
+      <div class="lgoal"><div class="lgoal-title">🎯 מה תלמד כאן</div>
+        <ul><li>משפט הסינוסים ומתי משתמשים בו</li><li>משפט הקוסינוסים ומתי משתמשים בו</li><li>חישוב שטח משולש בעזרת sin</li></ul>
+      </div>
+
+      <div class="lsub">🤔 למה צריך את זה</div>
+      <p>במשולש <b>ישר זווית</b> אפשר להשתמש ב-SOH-CAH-TOA. אבל במשולש כללי (לא ישר זווית) — אי אפשר. לכן יש שני משפטים חזקים שעובדים על כל משולש.</p>
+
+      <svg class="lsvg" viewBox="0 0 260 180" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="40,150 230,150 130,30" fill="rgba(96,165,250,0.15)" stroke="#60a5fa" stroke-width="2"/>
+        <text x="30" y="160" fill="#94a3b8" font-size="13" font-family="Arial">A</text>
+        <text x="232" y="160" fill="#94a3b8" font-size="13" font-family="Arial">B</text>
+        <text x="125" y="25" fill="#94a3b8" font-size="13" font-family="Arial">C</text>
+        <text x="135" y="170" fill="#fbbf24" font-size="13" font-family="Arial">c</text>
+        <text x="190" y="100" fill="#34d399" font-size="13" font-family="Arial">a</text>
+        <text x="70" y="100" fill="#f87171" font-size="13" font-family="Arial">b</text>
+        <path d="M 60,150 A 18,18 0 0 0 56,135" fill="none" stroke="#60a5fa" stroke-width="1.5"/>
+        <text x="60" y="142" fill="#60a5fa" font-size="11" font-family="Arial">A</text>
+        <path d="M 210,150 A 18,18 0 0 0 215,137" fill="none" stroke="#60a5fa" stroke-width="1.5"/>
+        <text x="206" y="142" fill="#60a5fa" font-size="11" font-family="Arial">B</text>
+        <path d="M 122,48 A 16,16 0 0 0 138,48" fill="none" stroke="#60a5fa" stroke-width="1.5"/>
+        <text x="125" y="62" fill="#60a5fa" font-size="11" font-family="Arial">C</text>
+      </svg>
+      <p class="lwhy">חשוב: <b>צלע a</b> נמצאת מול <b>זווית A</b>, וכן הלאה.</p>
+
+      <div class="lsub">📏 משפט הסינוסים</div>
+      <div class="formula"><b>a / sin A = b / sin B = c / sin C = 2R</b></div>
+      <p>(R = רדיוס של מעגל חוסם)</p>
+      <p><b>מתי להשתמש?</b></p>
+      <ul>
+        <li>נתונות 2 זוויות + צלע אחת (AAS / ASA)</li>
+        <li>נתונות 2 צלעות + זווית מול אחת מהן</li>
+      </ul>
+
+      <div class="lsub">📐 משפט הקוסינוסים</div>
+      <div class="formula"><b>c² = a² + b² - 2ab · cos C</b></div>
+      <p><b>מתי להשתמש?</b></p>
+      <ul>
+        <li>נתונות 2 צלעות + זווית ביניהן → מוצאים את הצלע השלישית</li>
+        <li>נתונות 3 צלעות → מוצאים זווית (פותרים ל-cos)</li>
+      </ul>
+      <div class="formula">לחישוב זווית מ-3 צלעות: <b>cos C = (a² + b² - c²) / (2ab)</b></div>
+
+      <div class="lsub">📊 שטח משולש</div>
+      <div class="formula"><b>S = ½ · a · b · sin C</b></div>
+      <p>(שתי צלעות והזווית ביניהן)</p>
+
+      <div class="lex"><div class="lex-title">📝 דוגמה פתורה - משפט הסינוסים</div>
+        <p><b>שאלה:</b> במשולש: ∠A = 60°, ∠B = 70°, צלע a = 10. מצא צלע b.</p>
+        <div class="lex-step"><b>שלב 1:</b> יש 2 זוויות + צלע אחת → סינוסים.</div>
+        <div class="lex-step"><b>שלב 2:</b> b/sin B = a/sin A → b/sin 70° = 10/sin 60°</div>
+        <div class="lex-step"><b>שלב 3:</b> b = 10 · sin 70° / sin 60° = 10 · 0.9397 / 0.8660</div>
+        <div class="lex-step"><b>תוצאה:</b> <span class="lex-ans">b ≈ 10.85</span></div>
+      </div>
+
+      <div class="lex"><div class="lex-title">📝 דוגמה פתורה - משפט הקוסינוסים</div>
+        <p><b>שאלה:</b> במשולש: a = 5, b = 7, ∠C = 60°. מצא c.</p>
+        <div class="lex-step"><b>שלב 1:</b> 2 צלעות + זווית ביניהן → קוסינוסים.</div>
+        <div class="lex-step"><b>שלב 2:</b> c² = 25 + 49 - 2·5·7·cos 60° = 74 - 70·(1/2) = 74 - 35 = 39</div>
+        <div class="lex-step"><b>תוצאה:</b> <span class="lex-ans">c = √39 ≈ 6.24</span></div>
+      </div>
+
+      <div class="lcheck"><div class="lcheck-title">🧠 בדוק את עצמך</div>
+        <div class="lcheck-q">משולש עם צלעות 8, 10 וזווית 30° ביניהן. מה השטח?</div>
+        <button class="lcheck-btn" onclick="this.nextElementSibling.classList.toggle('show')">הצג פתרון</button>
+        <div class="lcheck-ans">S = ½ · 8 · 10 · sin 30° = 40 · (1/2) = <b>20 סמ"ר</b></div>
+      </div>
+
+      <label class="ldone-row" onclick="markLessonDone(4, this)"><input type="checkbox" id="ldone-4"><span>סיימתי ללמוד את הנושא הזה</span></label>
+    </div>
+  </div>
+
+  <div class="lcard" id="lcard-5">
+    <div class="lcard-header" onclick="toggleLesson(5)">
+      <div class="lcard-title"><span class="lcard-icon">⭕</span>5. גיאומטריית המעגל</div>
+      <div class="lcard-right"><span class="lcard-status" id="lstatus-5">חדש</span><span class="lcard-arr" id="larr-5">▼</span></div>
+    </div>
+    <div class="lbody" id="lbody-5">
+      <div class="lgoal"><div class="lgoal-title">🎯 מה תלמד כאן</div>
+        <ul><li>משפטי מיתרים — אנך ממרכז למיתר</li><li>זוויות מרכזיות וזוויות היקפיות</li><li>משפטי משיקים</li><li>מרובע חסום ומעגלים חוסמים/חסומים</li></ul>
+      </div>
+
+      <div class="lsub">🤔 הרעיון הבסיסי</div>
+      <p>כל המשפטים במעגל מבוססים על קשר בין <b>זוויות לקשתות</b>. שתי זוויות שמסתכלות על אותה קשת — קשורות זו לזו.</p>
+
+      <div class="lsub">📏 1. משפטי מיתרים</div>
+      <svg class="lsvg" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="110" cy="110" r="80" fill="none" stroke="#60a5fa" stroke-width="2"/>
+        <circle cx="110" cy="110" r="3" fill="#60a5fa"/>
+        <text x="115" y="107" fill="#60a5fa" font-size="12" font-family="Arial">O</text>
+        <line x1="35" y1="70" x2="185" y2="70" stroke="#34d399" stroke-width="2"/>
+        <circle cx="110" cy="70" r="3" fill="#34d399"/>
+        <line x1="110" y1="110" x2="110" y2="70" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,3"/>
+        <polyline points="100,70 100,80 110,80" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
+        <text x="40" y="64" fill="#34d399" font-size="11" font-family="Arial">מיתר</text>
+        <text x="115" y="92" fill="#fbbf24" font-size="11" font-family="Arial">אנך</text>
+      </svg>
+      <ul>
+        <li><b>אנך ממרכז למיתר → חוצה את המיתר</b> (וגם להפך)</li>
+        <li>מיתרים שווים → מרחקם מהמרכז שווה (וגם להפך)</li>
+        <li>מיתרים שווים → קשתות שוות → זוויות מרכזיות שוות</li>
+      </ul>
+
+      <div class="lsub">📐 2. זווית מרכזית ↔ זווית היקפית</div>
+      <svg class="lsvg" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="110" cy="110" r="80" fill="none" stroke="#60a5fa" stroke-width="2"/>
+        <circle cx="110" cy="110" r="3" fill="#60a5fa"/>
+        <line x1="110" y1="110" x2="40" y2="155" stroke="#f87171" stroke-width="2"/>
+        <line x1="110" y1="110" x2="180" y2="155" stroke="#f87171" stroke-width="2"/>
+        <line x1="110" y1="30" x2="40" y2="155" stroke="#34d399" stroke-width="2"/>
+        <line x1="110" y1="30" x2="180" y2="155" stroke="#34d399" stroke-width="2"/>
+        <text x="93" y="105" fill="#f87171" font-size="11" font-family="Arial">2α</text>
+        <text x="103" y="48" fill="#34d399" font-size="11" font-family="Arial">α</text>
+        <text x="28" y="170" fill="#94a3b8" font-size="11" font-family="Arial">A</text>
+        <text x="180" y="170" fill="#94a3b8" font-size="11" font-family="Arial">B</text>
+        <text x="115" y="22" fill="#94a3b8" font-size="11" font-family="Arial">P</text>
+      </svg>
+      <ul>
+        <li><b>זווית מרכזית = 2 × זווית היקפית</b> (על אותה קשת)</li>
+        <li>זוויות היקפיות על אותה קשת — <b>שוות</b></li>
+        <li><b>משפט תאלס:</b> זווית היקפית על קוטר = <b>90°</b></li>
+        <li><b>מרובע חסום במעגל:</b> סכום זוויות נגדיות = <b>180°</b></li>
+      </ul>
+
+      <div class="lsub">📍 3. משיקים</div>
+      <ul>
+        <li><b>משיק מאונך לרדיוס</b> בנקודת ההשקה (90°)</li>
+        <li>שני משיקים מנקודה חיצונית — <b>שווים באורך</b></li>
+        <li>הקטע מנקודה החיצונית למרכז <b>חוצה את הזווית</b> ביניהם</li>
+        <li><b>זווית בין משיק למיתר</b> = זווית היקפית מהצד השני של המיתר</li>
+      </ul>
+
+      <div class="lsub">⭕ 4. מעגל חוסם וחסום</div>
+      <ul>
+        <li><b>מעגל חוסם משולש:</b> מרכז בחיתוך אנכים אמצעיים של הצלעות</li>
+        <li><b>מעגל חסום במשולש:</b> מרכז בחיתוך חוצי הזוויות</li>
+        <li><b>במשולש ישר זווית:</b> מעגל חוסם → קוטר = יתר, מרכז = אמצע היתר</li>
+        <li><b>מרובע בר חסימה במעגל:</b> סכום זוויות נגדיות = 180°</li>
+      </ul>
+
+      <div class="lex"><div class="lex-title">📝 דוגמה פתורה</div>
+        <p><b>שאלה:</b> זווית מרכזית במעגל = 80°. מהי הזווית ההיקפית על אותה קשת?</p>
+        <div class="lex-step"><b>שלב 1:</b> מרכזית = 2 × היקפית → היקפית = מרכזית / 2</div>
+        <div class="lex-step"><b>תוצאה:</b> <span class="lex-ans">היקפית = 40°</span></div>
+      </div>
+
+      <div class="lcheck"><div class="lcheck-title">🧠 בדוק את עצמך</div>
+        <div class="lcheck-q">נקודה מחוץ למעגל במרחק 13 מהמרכז. רדיוס = 5. מה אורך המשיק?</div>
+        <button class="lcheck-btn" onclick="this.nextElementSibling.classList.toggle('show')">הצג פתרון</button>
+        <div class="lcheck-ans">המשיק מאונך לרדיוס → משולש ישר זווית עם יתר 13 וניצב 5. לפי פיתגורס: משיק² = 169 - 25 = 144 → <b>משיק = 12</b></div>
+      </div>
+
+      <label class="ldone-row" onclick="markLessonDone(5, this)"><input type="checkbox" id="ldone-5"><span>סיימתי ללמוד את הנושא הזה</span></label>
+    </div>
+  </div>
+
+  <div class="lcard" id="lcard-6">
+    <div class="lcard-header" onclick="toggleLesson(6)">
+      <div class="lcard-title"><span class="lcard-icon">📈</span>6. גרפי נגזרת (f, f', f'')</div>
+      <div class="lcard-right"><span class="lcard-status" id="lstatus-6">חדש</span><span class="lcard-arr" id="larr-6">▼</span></div>
+    </div>
+    <div class="lbody" id="lbody-6">
+      <div class="lgoal"><div class="lgoal-title">🎯 מה תלמד כאן</div>
+        <ul><li>מה הנגזרת מספרת לנו על הפונקציה</li><li>איך מזהים נקודות קיצון מהנגזרת</li><li>הקשר בין f'' לקעירות ולנקודות פיתול</li></ul>
+      </div>
+
+      <div class="lsub">🤔 הרעיון</div>
+      <p>הנגזרת f'(x) היא <b>"מד המהירות"</b> של הפונקציה — איך f משתנה ברגע נתון. הסימן של f' אומר לנו אם f עולה או יורדת.</p>
+
+      <div class="lsub">🔼 קשר f ↔ f'</div>
+      <table>
+        <tr><th>סימן f'</th><th>מה זה אומר על f</th></tr>
+        <tr><td><b>f' &gt; 0</b></td><td>f עולה</td></tr>
+        <tr><td><b>f' &lt; 0</b></td><td>f יורדת</td></tr>
+        <tr><td><b>f' = 0</b></td><td>נקודה "חשודה" — קיצון או פיתול אופקי</td></tr>
+      </table>
+
+      <div class="lsub">⛰️ נקודות קיצון</div>
+      <p><b>נקודת מקסימום:</b> f' = 0, ומשמאל f' &gt; 0 (עולה), מימין f' &lt; 0 (יורדת). הסימן עובר מ-+ ל-−.</p>
+      <p><b>נקודת מינימום:</b> f' = 0, ומשמאל f' &lt; 0, מימין f' &gt; 0. הסימן עובר מ-− ל-+.</p>
+      <div class="warn">⚠️ אם f' = 0 אבל הסימן <b>לא</b> מתחלף — זו לא נקודת קיצון!</div>
+
+      <div class="lsub">🌀 קעירות (f'')</div>
+      <table>
+        <tr><th>סימן f''</th><th>קעירות</th><th>צורת הגרף</th></tr>
+        <tr><td><b>f'' &gt; 0</b></td><td>קעורה כלפי מעלה</td><td>U (כמו חיוך)</td></tr>
+        <tr><td><b>f'' &lt; 0</b></td><td>קעורה כלפי מטה</td><td>∩ (כמו עצב)</td></tr>
+        <tr><td><b>f'' = 0</b></td><td>חשד לנקודת פיתול</td><td>—</td></tr>
+      </table>
+      <p><b>נקודת פיתול:</b> f'' = 0 וסימן f'' מתחלף — שם הקעירות משתנה.</p>
+
+      <div class="lsub">📐 חוקי נגזרת</div>
+      <table>
+        <tr><th>פונקציה</th><th>נגזרת</th></tr>
+        <tr><td>c (קבוע)</td><td>0</td></tr>
+        <tr><td>x<sup>n</sup></td><td>n·x<sup>n-1</sup></td></tr>
+        <tr><td>f + g</td><td>f' + g'</td></tr>
+        <tr><td>f · g</td><td>f'·g + f·g'</td></tr>
+        <tr><td>f / g</td><td>(f'·g - f·g') / g²</td></tr>
+        <tr><td>√x</td><td>1 / (2√x)</td></tr>
+        <tr><td>√f(x)</td><td>f'(x) / (2√f(x))</td></tr>
+      </table>
+
+      <div class="lex"><div class="lex-title">📝 דוגמה פתורה</div>
+        <p><b>שאלה:</b> נתון f(x) = x³ - 3x. מצא וסווג את נקודות הקיצון.</p>
+        <div class="lex-step"><b>שלב 1:</b> מחשבים נגזרת: f'(x) = 3x² - 3</div>
+        <div class="lex-step"><b>שלב 2:</b> פותרים f' = 0: 3x² = 3 → x² = 1 → x = ±1</div>
+        <div class="lex-step"><b>שלב 3:</b> בודקים סימנים — לבד מ-x=-1: f' חיובי; בין -1 ל-1: f' שלילי; מימין ל-1: f' חיובי</div>
+        <div class="lex-step"><b>שלב 4:</b> ב-x=-1: סימן עובר מ+ ל- → <b>מקסימום</b>. f(-1) = -1 + 3 = <span class="lex-ans">(−1, 2)</span></div>
+        <div class="lex-step">ב-x=1: סימן עובר מ- ל+ → <b>מינימום</b>. f(1) = 1 - 3 = <span class="lex-ans">(1, −2)</span></div>
+      </div>
+
+      <div class="lcheck"><div class="lcheck-title">🧠 בדוק את עצמך</div>
+        <div class="lcheck-q">f' חיובי לפני x=2 ושלילי אחריו. f' = 0 ב-x=2. מה יש שם?</div>
+        <button class="lcheck-btn" onclick="this.nextElementSibling.classList.toggle('show')">הצג פתרון</button>
+        <div class="lcheck-ans">סימן f' עובר מ-+ ל-− → <b>נקודת מקסימום ב-x=2</b>.</div>
+      </div>
+
+      <label class="ldone-row" onclick="markLessonDone(6, this)"><input type="checkbox" id="ldone-6"><span>סיימתי ללמוד את הנושא הזה</span></label>
+    </div>
+  </div>
+
+  <div class="lcard" id="lcard-7">
+    <div class="lcard-header" onclick="toggleLesson(7)">
+      <div class="lcard-title"><span class="lcard-icon">🎯</span>7. בעיות קיצון</div>
+      <div class="lcard-right"><span class="lcard-status" id="lstatus-7">חדש</span><span class="lcard-arr" id="larr-7">▼</span></div>
+    </div>
+    <div class="lbody" id="lbody-7">
+      <div class="lgoal"><div class="lgoal-title">🎯 מה תלמד כאן</div>
+        <ul><li>שיטה של 6 שלבים לכל בעיית קיצון</li><li>דוגמאות קלאסיות (מספרים, מלבן, גליל)</li><li>איך לזהות בין מקסימום למינימום</li></ul>
+      </div>
+
+      <div class="lsub">🤔 הרעיון</div>
+      <p>בעיית קיצון = "מצא את הגודל המקסימלי/מינימלי של משהו". <b>בנקודת הקיצון, הנגזרת = 0</b>. כל הטריק הוא לבנות פונקציה נכונה ולגזור אותה.</p>
+
+      <div class="lsub">📋 6 שלבי הפתרון</div>
+      <ol>
+        <li><b>הגדר משתנה x</b> — מה משתנה? (בדרך כלל מה שמחפשים או צלע)</li>
+        <li><b>בטא הכל באמצעות x</b> — כל הגדלים בבעיה כתלות ב-x</li>
+        <li><b>בנה פונקציה f(x)</b> — הגודל שצריך למקסם/מינימום</li>
+        <li><b>גזור</b> את f ופתור f'(x) = 0</li>
+        <li><b>וודא שזה קיצון</b> — בדוק סימני f' או f''</li>
+        <li><b>ענה</b> על השאלה המקורית (לא רק x, אלא מה שביקשו)</li>
+      </ol>
+      <div class="warn">⚠️ <b>אל תשכח</b> לבדוק תחום הגדרה — לפעמים יש אילוצים פיזיקליים (אורך &gt; 0 וכו').</div>
+
+      <div class="lex"><div class="lex-title">📝 דוגמה פתורה</div>
+        <p><b>שאלה:</b> שני מספרים חיוביים שסכומם 20. מצא את המספרים שמכפלתם מקסימלית.</p>
+        <div class="lex-step"><b>שלב 1:</b> נקרא למספר הראשון x. השני הוא 20-x.</div>
+        <div class="lex-step"><b>שלב 2:</b> המכפלה: P = x · (20-x) = 20x - x²</div>
+        <div class="lex-step"><b>שלב 3:</b> זו הפונקציה: f(x) = 20x - x², עם תחום x ∈ (0, 20)</div>
+        <div class="lex-step"><b>שלב 4:</b> f'(x) = 20 - 2x. פותרים f' = 0 → x = 10</div>
+        <div class="lex-step"><b>שלב 5:</b> f''(x) = -2 &lt; 0 → קעורה כלפי מטה → מקסימום ✓</div>
+        <div class="lex-step"><b>שלב 6:</b> המספרים: <span class="lex-ans">10 ו-10</span>. מכפלה מקסימלית: 100.</div>
+      </div>
+
+      <div class="lcheck"><div class="lcheck-title">🧠 בדוק את עצמך</div>
+        <div class="lcheck-q">יש לך 30 מטר גדר. בונים מלבן צמוד לקיר (הקיר משמש כצלע אחת). מה הממדים למקסימום שטח?</div>
+        <button class="lcheck-btn" onclick="this.nextElementSibling.classList.toggle('show')">הצג פתרון</button>
+        <div class="lcheck-ans">נקרא לעומק x. אז 2 הצדדים הניצבים לקיר = 2x, והצד המקביל = 30 - 2x. השטח: S(x) = x(30-2x) = 30x - 2x². S'(x) = 30 - 4x = 0 → x = 7.5. הצדדים: <b>7.5 × 15</b>. שטח: 112.5 מ"ר.</div>
+      </div>
+
+      <label class="ldone-row" onclick="markLessonDone(7, this)"><input type="checkbox" id="ldone-7"><span>סיימתי ללמוד את הנושא הזה</span></label>
+    </div>
+  </div>
+
+  <div class="lcard" id="lcard-8">
+    <div class="lcard-header" onclick="toggleLesson(8)">
+      <div class="lcard-title"><span class="lcard-icon">🔍</span>8. חקירת פונקציה (רציונלית ושורש)</div>
+      <div class="lcard-right"><span class="lcard-status" id="lstatus-8">חדש</span><span class="lcard-arr" id="larr-8">▼</span></div>
+    </div>
+    <div class="lbody" id="lbody-8">
+      <div class="lgoal"><div class="lgoal-title">🎯 מה תלמד כאן</div>
+        <ul><li>6 שלבי החקירה — לגלות הכל על פונקציה</li><li>מציאת אסימפטוטות אנכיות ואופקיות</li><li>תחום הגדרה לפונקציות שורש ורציונליות</li></ul>
+      </div>
+
+      <div class="lsub">🤔 הרעיון</div>
+      <p>חקירת פונקציה = <b>"לצייר מפה" של הפונקציה</b> לפני שמסרטטים. שואלים: איפה היא מוגדרת? איפה היא חוצה את הצירים? לאן היא שואפת? איפה הקיצון?</p>
+
+      <div class="lsub">📋 6 שלבי החקירה</div>
+      <ol>
+        <li><b>תחום הגדרה</b> — איפה הפונקציה מוגדרת? (מכנה ≠ 0, שורש ≥ 0)</li>
+        <li><b>חיתוך עם הצירים</b> — y=0 → ציר x. x=0 → ציר y.</li>
+        <li><b>אסימפטוטות</b> — אנכיות + אופקיות</li>
+        <li><b>נקודות קיצון</b> — מ-f'(x) = 0</li>
+        <li><b>תחומי עלייה/ירידה</b> — מסימני f'</li>
+        <li><b>סרטוט גרף</b> — כל המידע יחד</li>
+      </ol>
+
+      <div class="lsub">🚧 אסימפטוטות בפונקציה רציונלית f(x) = p(x)/q(x)</div>
+      <p><b>אסימפטוטה אנכית x = k:</b></p>
+      <ul>
+        <li>q(k) = 0 וגם p(k) ≠ 0</li>
+        <li>אם גם p(k) = 0 — צמצם קודם, אז בדוק שוב</li>
+      </ul>
+      <p><b>אסימפטוטה אופקית</b> — תלוי במעלות (m = מעלת מונה, n = מעלת מכנה):</p>
+      <table>
+        <tr><th>תנאי</th><th>אסימפטוטה אופקית</th></tr>
+        <tr><td>m &lt; n</td><td>y = 0 (ציר x)</td></tr>
+        <tr><td>m = n</td><td>y = יחס המקדמים הראשיים (a/b)</td></tr>
+        <tr><td>m &gt; n</td><td>אין אסימפטוטה אופקית</td></tr>
+      </table>
+
+      <div class="lsub">√ פונקציית שורש √f(x)</div>
+      <ul>
+        <li><b>תחום הגדרה:</b> f(x) ≥ 0</li>
+        <li><b>אם במכנה:</b> 1/√f(x) → f(x) &gt; 0 (חזק!)</li>
+      </ul>
+      <div class="formula">(√f(x))' = f'(x) / (2√f(x))</div>
+
+      <div class="lex"><div class="lex-title">📝 דוגמה פתורה</div>
+        <p><b>שאלה:</b> חקור f(x) = (2x+1) / (x-3).</p>
+        <div class="lex-step"><b>תחום:</b> מכנה ≠ 0 → x ≠ 3. תחום: <span class="lex-ans">ℝ \ {3}</span></div>
+        <div class="lex-step"><b>חיתוך עם y:</b> f(0) = 1/(-3) = <span class="lex-ans">-1/3</span></div>
+        <div class="lex-step"><b>חיתוך עם x:</b> 2x+1=0 → <span class="lex-ans">x = -1/2</span></div>
+        <div class="lex-step"><b>אסימפטוטה אנכית:</b> x = 3 (מאפס מכנה, לא מאפס מונה) ✓</div>
+        <div class="lex-step"><b>אסימפטוטה אופקית:</b> מעלות שוות (m=n=1), יחס מקדמים = 2/1 → <span class="lex-ans">y = 2</span></div>
+        <div class="lex-step"><b>נגזרת:</b> f'(x) = [2(x-3) - (2x+1)·1] / (x-3)² = -7/(x-3)². תמיד שלילית → אין קיצון, תמיד יורדת.</div>
+      </div>
+
+      <div class="lcheck"><div class="lcheck-title">🧠 בדוק את עצמך</div>
+        <div class="lcheck-q">מצא תחום הגדרה ונגזרת של f(x) = √(x-2).</div>
+        <button class="lcheck-btn" onclick="this.nextElementSibling.classList.toggle('show')">הצג פתרון</button>
+        <div class="lcheck-ans">תחום: x-2 ≥ 0 → <b>x ≥ 2</b>. נגזרת: f'(x) = 1/(2√(x-2)).</div>
+      </div>
+
+      <label class="ldone-row" onclick="markLessonDone(8, this)"><input type="checkbox" id="ldone-8"><span>סיימתי ללמוד את הנושא הזה</span></label>
+    </div>
+  </div>
+</section>
+
+<section id="plan">
+  <h2>תוכנית לימוד - 3 שלבים</h2>
+  <div class="tip">לחץ על משימה לסמן. ההתקדמות נשמרת אוטומטית.</div>
+  <button class="reset-btn" onclick="if(confirm('לאפס את כל ההתקדמות?')){localStorage.clear();location.reload()}">איפוס</button>
+  <div style="clear:both"></div>
+  <div id="days"></div>
+</section>
+
+<section id="cheatsheet">
+  <h2>דף נוסחאות מלא</h2>
+  <div class="filter-row" id="cheatsheetFilter"></div>
+
+  <div class="card" data-topic="trig"><h3>1. משולש ישר זווית · SOH-CAH-TOA</h3>
+    <div class="formula-row">
+      <div class="formula"><b>sin α</b> = מול / יתר</div>
+      <div class="formula"><b>cos α</b> = ליד / יתר</div>
+      <div class="formula"><b>tan α</b> = מול / ליד</div>
+      <div class="formula"><b>פיתגורס:</b> a² + b² = c²</div>
+    </div>
+    <div class="mnemonic"><b>SOH-CAH-TOA:</b> Sine-Opposite-Hypotenuse · Cosine-Adjacent-Hypotenuse · Tangent-Opposite-Adjacent</div>
+  </div>
+
+  <div class="card" data-topic="trig"><h3>2. ערכים מיוחדים</h3>
+    <table>
+      <tr><th>α</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th></tr>
+      <tr><td><b>sin</b></td><td>0</td><td>1/2</td><td>√2/2</td><td>√3/2</td><td>1</td></tr>
+      <tr><td><b>cos</b></td><td>1</td><td>√3/2</td><td>√2/2</td><td>1/2</td><td>0</td></tr>
+      <tr><td><b>tan</b></td><td>0</td><td>√3/3</td><td>1</td><td>√3</td><td>—</td></tr>
+    </table>
+  </div>
+
+  <div class="card" data-topic="trig"><h3>3. זהויות יסוד</h3>
+    <div class="formula-row">
+      <div class="formula">sin²α + cos²α = 1</div>
+      <div class="formula">tan α · cot α = 1</div>
+      <div class="formula">tan α = sin α / cos α</div>
+      <div class="formula">cot α = cos α / sin α</div>
+      <div class="formula">1 + tan²α = 1/cos²α</div>
+      <div class="formula">1 + cot²α = 1/sin²α</div>
+      <div class="formula">sin α = cos(90°−α)</div>
+      <div class="formula">cos α = sin(90°−α)</div>
+    </div>
+  </div>
+
+  <div class="card" data-topic="trig"><h3>4. מעגל היחידה · חוקי צמצום</h3>
+    <table>
+      <tr><th>רביע</th><th>sin</th><th>cos</th><th>tan</th></tr>
+      <tr><td>180°−α (II)</td><td>+sin α</td><td>−cos α</td><td>−tan α</td></tr>
+      <tr><td>180°+α (III)</td><td>−sin α</td><td>−cos α</td><td>+tan α</td></tr>
+      <tr><td>−α (IV)</td><td>−sin α</td><td>+cos α</td><td>−tan α</td></tr>
+    </table>
+    <div class="mnemonic"><b>ASTC ("All Students Take Calculus"):</b> I:All+, II:Sin+, III:Tan+, IV:Cos+</div>
+  </div>
+
+  <div class="card" data-topic="trig"><h3>5. סכום והפרש + זווית כפולה</h3>
+    <div class="formula">sin(α ± β) = sin α cos β ± cos α sin β</div>
+    <div class="formula">cos(α ± β) = cos α cos β ∓ sin α sin β</div>
+    <div class="warn">⚠️ סימן הפוך ב-cos!</div>
+    <div class="formula">sin 2α = 2 sin α cos α</div>
+    <div class="formula">cos 2α = cos²α − sin²α = 2cos²α − 1 = 1 − 2sin²α</div>
+  </div>
+
+  <div class="card" data-topic="trig"><h3>6. פתרון משוואות</h3>
+    <table>
+      <tr><th>משוואה</th><th>פתרון כללי</th></tr>
+      <tr><td>sin x = sin α</td><td>x = α + 360°k <b>או</b> x = 180°−α + 360°k</td></tr>
+      <tr><td>cos x = cos α</td><td>x = ±α + 360°k</td></tr>
+      <tr><td>tan x = tan α</td><td>x = α + 180°k</td></tr>
+    </table>
+    <table>
+      <tr><th>מעלות</th><td>30°</td><td>45°</td><td>60°</td><td>90°</td><td>180°</td><td>360°</td></tr>
+      <tr><th>רדיאנים</th><td>π/6</td><td>π/4</td><td>π/3</td><td>π/2</td><td>π</td><td>2π</td></tr>
+    </table>
+  </div>
+
+  <div class="card" data-topic="trig"><h3>7. טריגונומטריה במישור</h3>
+    <div class="formula"><b>סינוסים:</b> a / sin A = b / sin B = c / sin C = 2R</div>
+    <div class="formula"><b>קוסינוסים:</b> c² = a² + b² − 2ab cos C</div>
+    <div class="formula"><b>שטח:</b> S = ½ · a · b · sin C</div>
+  </div>
+
+  <div class="card" data-topic="circle"><h3>8. מעגל - הגדרות</h3>
+    <ul><li><b>קוטר</b>=2R · <b>זווית מרכזית</b>=קודקוד במרכז · <b>זווית היקפית</b>=קודקוד על המעגל</li></ul>
+    <div class="formula">היקף = 2πR · שטח = πR²</div>
+  </div>
+
+  <div class="card" data-topic="circle"><h3>9. משפטי מיתרים</h3>
+    <ol>
+      <li>מיתרים שווים → קשתות/זוויות מרכזיות שוות</li>
+      <li>מיתרים שווים → מרחק שווה מהמרכז</li>
+      <li>אנך ממרכז למיתר חוצה אותו</li>
+    </ol>
+  </div>
+
+  <div class="card" data-topic="circle"><h3>10. זוויות במעגל</h3>
+    <ul>
+      <li><b>מרכזית = 2 × היקפית</b> (אותה קשת)</li>
+      <li>היקפיות על אותה קשת - שוות</li>
+      <li><b>היקפית על קוטר = 90°</b> (תאלס)</li>
+      <li><b>מרובע חסום:</b> זוויות נגדיות = 180°</li>
+    </ul>
+  </div>
+
+  <div class="card" data-topic="circle"><h3>11. משיקים</h3>
+    <ul>
+      <li>משיק <b>מאונך לרדיוס</b> בנקודת השקה</li>
+      <li>שני משיקים מנקודה חיצונית - <b>שווים</b></li>
+      <li>הקטע למרכז <b>חוצה הזווית</b> ביניהם</li>
+      <li>זווית בין משיק למיתר = זווית היקפית מהצד השני</li>
+    </ul>
+  </div>
+
+  <div class="card" data-topic="circle"><h3>12. מעגל חוסם וחסום</h3>
+    <ul>
+      <li>חוסם משולש: מרכז בחיתוך <b>אנכים אמצעיים</b></li>
+      <li>חסום: מרכז בחיתוך <b>חוצי זוויות</b></li>
+      <li>במשולש ישר זווית: קוטר=יתר, מרכז=אמצע היתר</li>
+    </ul>
+  </div>
+
+  <div class="card" data-topic="calc"><h3>13. נגזרות - חוקים</h3>
+    <table>
+      <tr><th>פונקציה</th><th>נגזרת</th></tr>
+      <tr><td>c (קבוע)</td><td>0</td></tr>
+      <tr><td>x<sup>n</sup></td><td>n·x<sup>n−1</sup></td></tr>
+      <tr><td>f · g</td><td>f'g + fg'</td></tr>
+      <tr><td>f / g</td><td>(f'g − fg') / g²</td></tr>
+      <tr><td>√x</td><td>1 / (2√x)</td></tr>
+      <tr><td>√f(x)</td><td>f'(x) / (2√f(x))</td></tr>
+      <tr><td>שרשרת f(g(x))</td><td>f'(g(x)) · g'(x)</td></tr>
+    </table>
+  </div>
+
+  <div class="card" data-topic="calc"><h3>14. קשר f, f', f''</h3>
+    <ul>
+      <li>f עולה ⇔ f' &gt; 0  ·  f יורדת ⇔ f' &lt; 0</li>
+      <li>נקודת קיצון: f'=0 וסימן f' מתחלף</li>
+      <li>קעורה למעלה ⇔ f'' &gt; 0  ·  למטה ⇔ f'' &lt; 0</li>
+      <li>נקודת פיתול: f''=0 וסימן f'' מתחלף</li>
+    </ul>
+  </div>
+
+  <div class="card" data-topic="calc"><h3>15. בעיות קיצון - שלבים</h3>
+    <ol>
+      <li>הגדר x</li>
+      <li>הבע הכל באמצעות x</li>
+      <li>בנה פונקציה f(x)</li>
+      <li>גזור: f'(x) = 0</li>
+      <li>בדוק שזה קיצון</li>
+      <li>ענה על השאלה המקורית</li>
+    </ol>
+    <div class="warn">⚠️ אל תשכח לבדוק תחום הגדרה!</div>
+  </div>
+
+  <div class="card" data-topic="calc"><h3>16. חקירת פונקציה</h3>
+    <ol>
+      <li>תחום הגדרה (מכנה≠0, שורש≥0)</li>
+      <li>חיתוך עם הצירים</li>
+      <li>אסימפטוטות (אנכיות + אופקיות)</li>
+      <li>נקודות קיצון</li>
+      <li>תחומי עלייה/ירידה</li>
+      <li>סרטוט</li>
+    </ol>
+  </div>
+
+  <div class="card" data-topic="calc"><h3>17. אסימפטוטות - f=p(x)/q(x)</h3>
+    <h3 class="blue">אנכית x=k:</h3>
+    <ul><li>q(k)=0 וגם p(k)≠0</li></ul>
+    <h3 class="blue">אופקית (m=מונה, n=מכנה):</h3>
+    <ul>
+      <li>m &lt; n → y=0</li>
+      <li>m = n → y = a/b</li>
+      <li>m &gt; n → אין</li>
+    </ul>
+  </div>
+
+  <div class="card" data-topic="calc"><h3>18. פונקציית שורש</h3>
+    <ul>
+      <li>√f(x) מוגדר ⇔ f(x) ≥ 0</li>
+      <li>1/√f(x) מוגדר ⇔ f(x) &gt; 0</li>
+    </ul>
+    <div class="formula">(√f(x))' = f'(x) / (2√f(x))</div>
+  </div>
+</section>
+
+<section id="flashcards">
+  <h2>כרטיסיות חכמות 🎴 (SM-2)</h2>
+  <div class="tip"><span class="kbd">רווח</span> להפיכה · אחרי הפיכה: <span class="kbd">1</span> שכחתי · <span class="kbd">2</span> קשה · <span class="kbd">3</span> טוב · <span class="kbd">4</span> קל</div>
+  <button class="reset-btn" onclick="if(confirm('לאפס SRS?')){Object.keys(localStorage).filter(k=>k.startsWith('srs_')).forEach(k=>localStorage.removeItem(k));location.reload()}">איפוס SRS</button>
+  <div style="clear:both"></div>
+  <div class="deck-picker" id="deckPicker"></div>
+  <div id="flashcardArea"></div>
+</section>
+
+<section id="practice">
+  <h2>תרגול בעיות</h2>
+  <div class="tip">💡 ערבוב נושאים (interleaving) משפר תוצאות ב-43%. בחר "כל הנושאים".</div>
+  <div class="filter-row" id="practiceFilter"></div>
+  <div id="problems"></div>
+</section>
+
+<section id="interactive">
+  <h2>מעגל היחידה האינטראקטיבי</h2>
+  <div class="tip">גרור את הנקודה הכחולה. ערכי sin, cos, tan יתעדכנו בזמן אמת!</div>
+  <div id="unitCircleBox" class="jxgbox" style="width:100%;height:500px;max-width:600px;margin:0 auto"></div>
+  <div class="jxg-readout">
+    <div>זווית<br><b id="uc-angle">30°</b></div>
+    <div>sin<br><b id="uc-sin">0.5</b></div>
+    <div>cos<br><b id="uc-cos">0.866</b></div>
+    <div>tan<br><b id="uc-tan">0.577</b></div>
+    <div>רביע<br><b id="uc-quad">I</b></div>
+  </div>
+  <div class="card"><h3>📐 משולש ישר זווית אינטראקטיבי</h3>
+    <div id="rightTriangleBox" class="jxgbox" style="width:100%;height:400px;max-width:600px;margin:0 auto"></div>
+    <div class="tip">גרור הקודקודים. שים לב איך sin/cos/tan נשמרים לאותה זווית.</div>
+  </div>
+  <div class="card"><h3>📉 חוקר נגזרות</h3>
+    <div id="derivBox" class="jxgbox" style="width:100%;height:500px;max-width:700px;margin:0 auto"></div>
+    <div class="tip">f(x)=ax³+bx כחול. f'(x) ירוק. כשהנגזרת חוצה את ציר x - יש קיצון.</div>
+  </div>
+</section>
+
+<section id="mockexam">
+  <h2>מבחן הדמיה</h2>
+  <div class="card"><h3>🏁 איך זה עובד</h3>
+    <ul>
+      <li>10 שאלות מעורבות מכל הנושאים (interleaving)</li>
+      <li>זמן: 90 דקות</li>
+      <li>אין "הצג פתרון" - חייבים לרשום</li>
+      <li>בסוף - השווה לפתרונות</li>
+    </ul>
+    <button class="fc-flip-btn" onclick="startMockExam()" style="margin-top:1rem">התחל מבחן</button>
+  </div>
+  <div id="mockExamArea" style="display:none">
+    <div class="mock-timer"><div>מבחן הדמיה</div><div class="time" id="mockTime">90:00</div></div>
+    <div id="mockProblems"></div>
+    <button class="fc-flip-btn" onclick="endMockExam()" style="margin-top:1rem;background:var(--success)">סיים והצג פתרונות</button>
+  </div>
+</section>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/jsxgraph@1.8.0/distrib/jsxgraphcore.js"></script>
+<script>
+const EXAM_DATE=new Date('2026-06-10'),TODAY=new Date();TODAY.setHours(0,0,0,0);const DAY_MS=864e5;
+
+const plan=[
+{phase:'home',date:'2026-05-14',label:'יום חמישי, 14.5',badge:'D-27',tasks:['משולש ישר זווית - סיכום וערכים מיוחדים','זהויות יסוד: sin²+cos²=1','מעגל - הגדרות + משפטי מיתרים','20 כרטיסיות חכמות']},
+{phase:'home',date:'2026-05-15',label:'יום שישי, 15.5',badge:'D-26',tasks:['זהויות: זוויות משלימות + חוקי צמצום','5 הוכחות זהויות','מעגל: זוויות מרכזיות והיקפיות','כרטיסיות מעורב']},
+{phase:'home',date:'2026-05-16',label:'שבת, 16.5',badge:'פיזיקה',type:'physics',tasks:['יום פיזיקה - עדיפות','מתמטיקה: 30 דק כרטיסיות']},
+{phase:'home',date:'2026-05-17',label:'יום ראשון, 17.5',badge:'פיזיקה',type:'physics',tasks:['יום פיזיקה','מתמטיקה: גרפי נגזרת - הקשר f, f′, f″ (שעה)']},
+{phase:'home',date:'2026-05-18',label:'יום שני, 18.5',badge:'מבחן פיזיקה',type:'exam',tasks:['מבחן פיזיקה','אחרי: 45 דק כרטיסיות']},
+{phase:'home',date:'2026-05-19',label:'יום שלישי, 19.5',badge:'D-22',tasks:['טריגו: סכום והפרש + זווית כפולה','10 בעיות זהויות','מעגל: משפטי משיקים','כרטיסיות']},
+{phase:'home',date:'2026-05-20',label:'יום רביעי, 20.5',badge:'D-21',tasks:['משוואות טריגונומטריות','פתרון בתחום נתון','חדו"א: בעיות קיצון - היכרות','כרטיסיות']},
+{phase:'home',date:'2026-05-21',label:'יום חמישי, 21.5',badge:'D-20',tasks:['משפטי סינוסים/קוסינוסים + שטחים','חקירת פונקציה רציונלית','כרטיסיות (מעורב!)']},
+{phase:'home',date:'2026-05-22',label:'יום שישי, 22.5',badge:'D-19',tasks:['🎯 מבחן הדמיה #1 (2 שעות)','חזרה על נקודות חולשה','בדוק airplane mode','הורד לטלפון']},
+{phase:'abroad',date:'2026-05-23',label:'שבת, 23.5 - טיסה',badge:'טיסה',type:'abroad',tasks:['בטיסה: כרטיסיות לאורך כל הטיסה','דף נוסחאות']},
+{phase:'abroad',date:'2026-05-24',label:'24.5',badge:'חו"ל',type:'abroad',tasks:['כרטיסיות 20 דק','סקירת זהויות','2 בעיות']},
+{phase:'abroad',date:'2026-05-25',label:'25.5',badge:'חו"ל',type:'abroad',tasks:['כרטיסיות','סקירת מעגל']},
+{phase:'abroad',date:'2026-05-26',label:'26.5',badge:'חו"ל',type:'abroad',tasks:['כרטיסיות','משוואות']},
+{phase:'abroad',date:'2026-05-27',label:'27.5',badge:'חו"ל',type:'abroad',tasks:['כרטיסיות','משיקים למעגל']},
+{phase:'abroad',date:'2026-05-28',label:'28.5',badge:'חו"ל',type:'abroad',tasks:['כרטיסיות','טריגו במישור']},
+{phase:'abroad',date:'2026-05-29',label:'29.5',badge:'חו"ל',type:'abroad',tasks:['כרטיסיות','מרובעים במעגל']},
+{phase:'abroad',date:'2026-05-30',label:'30.5',badge:'חו"ל',type:'abroad',tasks:['כרטיסיות','גרפי נגזרת']},
+{phase:'abroad',date:'2026-05-31',label:'31.5',badge:'חו"ל',type:'abroad',tasks:['כרטיסיות','שיוך גרף לנגזרת']},
+{phase:'abroad',date:'2026-06-01',label:'1.6',badge:'חו"ל',type:'abroad',tasks:['כרטיסיות','בעיית קיצון']},
+{phase:'abroad',date:'2026-06-02',label:'2.6',badge:'חו"ל',type:'abroad',tasks:['כרטיסיות','בעיית קיצון שנייה']},
+{phase:'abroad',date:'2026-06-03',label:'3.6',badge:'חו"ל',type:'abroad',tasks:['כרטיסיות','חקירת פונקציה רציונלית']},
+{phase:'abroad',date:'2026-06-04',label:'4.6',badge:'חו"ל',type:'abroad',tasks:['כרטיסיות','אסימפטוטות']},
+{phase:'abroad',date:'2026-06-05',label:'5.6 - חזרה',badge:'טיסה',type:'abroad',tasks:['בטיסה: כרטיסיות אינטנסיבי','דף נוסחאות']},
+{phase:'sprint',date:'2026-06-06',label:'שבת, 6.6',badge:'D-4',type:'sprint',tasks:['🎯 מבחן הדמיה #2 (3 שעות)','נתח ציון - 3 נושאים חלשים','2 שעות עבודה ממוקדת']},
+{phase:'sprint',date:'2026-06-07',label:'יום ראשון, 7.6',badge:'D-3',type:'sprint',tasks:['נושא חלש #1 + 5 בעיות','נושא חלש #2 + 5 בעיות','מעבר על כרטיסיות']},
+{phase:'sprint',date:'2026-06-08',label:'יום שני, 8.6',badge:'D-2',type:'sprint',tasks:['15 בעיות מעורבות (3 שעות)','בדיקה','סקירת נוסחאות']},
+{phase:'sprint',date:'2026-06-09',label:'יום שלישי, 9.6',badge:'D-1',type:'sprint',tasks:['חזרה קלה בלבד','מעבר על נוסחאות (שעה)','כרטיסיות (30 דק)','לישון מוקדם 🌙']},
+{phase:'sprint',date:'2026-06-10',label:'יום רביעי, 10.6 - 🎯 המבחן!',badge:'מבחן!',type:'exam',tasks:['ארוחת בוקר קלה','מבט אחרון על נוסחאות','אתה מוכן 💪']}
+];
+
+const decks={
+right_triangle:{name:'📐 משולש ישר זווית',cards:[
+{q:'sin α = ?',a:'מול / יתר'},{q:'cos α = ?',a:'ליד / יתר'},{q:'tan α = ?',a:'מול / ליד'},
+{q:'משפט פיתגורס',a:'a² + b² = c² (c=יתר)'},{q:'α+β = ? במשולש ישר זווית',a:'90°'},
+{q:'tan α בעזרת sin, cos',a:'tan α = sin α / cos α'},{q:'sin α=3/5, cos α=?',a:'4/5 (משולש 3-4-5)'}
+]},
+special:{name:'🎯 ערכים מיוחדים',cards:[
+{q:'sin 30°',a:'½'},{q:'cos 30°',a:'√3/2'},{q:'tan 30°',a:'√3/3'},
+{q:'sin 45°',a:'√2/2'},{q:'cos 45°',a:'√2/2'},{q:'tan 45°',a:'1'},
+{q:'sin 60°',a:'√3/2'},{q:'cos 60°',a:'½'},{q:'tan 60°',a:'√3'},
+{q:'sin 0°, cos 0°',a:'0, 1'},{q:'sin 90°, cos 90°',a:'1, 0'}
+]},
+identities:{name:'📜 זהויות',cards:[
+{q:'sin²α + cos²α',a:'1'},{q:'tan α · cot α',a:'1'},
+{q:'1 + tan²α',a:'1/cos²α'},{q:'1 + cot²α',a:'1/sin²α'},
+{q:'sin(90°−α)',a:'cos α'},{q:'cos(90°−α)',a:'sin α'},
+{q:'sin(−α)',a:'−sin α'},{q:'cos(−α)',a:'cos α (זוגית)'},{q:'tan(−α)',a:'−tan α'}
+]},
+unit_circle:{name:'🔵 מעגל היחידה',cards:[
+{q:'sin(180°−α)',a:'sin α (Q II)'},{q:'cos(180°−α)',a:'−cos α'},
+{q:'sin(180°+α)',a:'−sin α (Q III)'},{q:'cos(180°+α)',a:'−cos α'},
+{q:'sin(360°−α)',a:'−sin α (Q IV)'},{q:'cos(360°−α)',a:'cos α'},
+{q:'מנמוטיקה ASTC?',a:'All-Sin-Tan-Cos. I=הכל+, II=sin+, III=tan+, IV=cos+'},
+{q:'איפה sin שלילי?',a:'Q III, Q IV'},{q:'איפה cos שלילי?',a:'Q II, Q III'},{q:'איפה tan חיובי?',a:'Q I, Q III'}
+]},
+sum_diff:{name:'➕ סכום+כפולה',cards:[
+{q:'sin(α+β)',a:'sin α cos β + cos α sin β'},{q:'sin(α−β)',a:'sin α cos β − cos α sin β'},
+{q:'cos(α+β)',a:'cos α cos β − sin α sin β (סימן הפוך!)'},{q:'cos(α−β)',a:'cos α cos β + sin α sin β'},
+{q:'sin 2α',a:'2 sin α cos α'},{q:'cos 2α (3 צורות)',a:'cos²−sin² = 2cos²−1 = 1−2sin²'},
+{q:'sin α=3/5 חדה. sin 2α?',a:'2(3/5)(4/5) = 24/25'}
+]},
+equations:{name:'🔓 משוואות',cards:[
+{q:'sin x = sin α',a:'x = α+360°k או 180°−α+360°k'},{q:'cos x = cos α',a:'x = ±α + 360°k'},
+{q:'tan x = tan α',a:'x = α + 180°k'},{q:'sin x = 0',a:'x = 180°k'},
+{q:'cos x = 0',a:'x = 90° + 180°k'},{q:'sin x = 1',a:'x = 90° + 360°k'},{q:'cos x = 1',a:'x = 360°k'},
+{q:'sin x = cos x',a:'tan x = 1, x = 45° + 180°k'},{q:'30° ברדיאנים',a:'π/6'},{q:'180°, 360° ברדיאנים',a:'π, 2π'}
+]},
+planar:{name:'🔺 טריגו במישור',cards:[
+{q:'משפט הסינוסים',a:'a/sin A = b/sin B = c/sin C = 2R'},
+{q:'מתי סינוסים?',a:'2 זוויות+צלע, או 2 צלעות+זווית מול, או 2R'},
+{q:'משפט הקוסינוסים',a:'c² = a² + b² − 2ab cos C'},{q:'מתי קוסינוסים?',a:'2 צלעות+זווית ביניהן, או 3 צלעות'},
+{q:'cos C מ-3 צלעות',a:'(a²+b²−c²)/(2ab)'},{q:'שטח משולש',a:'½·a·b·sin C'},
+{q:'שטח מרובע (אלכסונים)',a:'½·k₁·k₂·sin θ'}
+]},
+circle:{name:'⭕ מעגל - גיאומטריה',cards:[
+{q:'היקף, שטח מעגל',a:'2πR, πR²'},{q:'אנך ממרכז למיתר',a:'חוצה את המיתר'},
+{q:'מיתרים שווים → מרחק מהמרכז?',a:'מרחקים שווים'},
+{q:'מרכזית vs היקפית',a:'מרכזית = 2 × היקפית (אותה קשת)'},
+{q:'היקפיות על אותה קשת',a:'שוות'},{q:'היקפית על קוטר',a:'90° (תאלס)'},
+{q:'מרובע חסום',a:'סכום זוויות נגדיות = 180°'},
+{q:'משיק ורדיוס',a:'מאונכים'},{q:'שני משיקים מנקודה',a:'שווים באורך'},
+{q:'זווית בין משיק למיתר',a:'= היקפית מהצד השני'},
+{q:'מרכז מעגל חוסם משולש',a:'חיתוך אנכים אמצעיים'},
+{q:'מרכז מעגל חסום',a:'חיתוך חוצי זוויות'},
+{q:'במשולש ישר זווית - מעגל חוסם',a:'קוטר=יתר, מרכז על אמצע היתר'}
+]},
+derivatives:{name:'📈 נגזרות-גרפים',cards:[
+{q:"f עולה",a:"f' > 0"},{q:"f יורדת",a:"f' < 0"},
+{q:'נקודת קיצון',a:"f'=0 וסימן f' מתחלף"},
+{q:"f' חוצה ציר x",a:'יש קיצון ל-f'},
+{q:'קעורה כלפי מעלה',a:"f'' > 0"},{q:'קעורה כלפי מטה',a:"f'' < 0"},
+{q:'נקודת פיתול',a:"f''=0 וסימן מתחלף"},{q:'נגזרת x^n',a:'n·x^(n-1)'},
+{q:'נגזרת מכפלה',a:"f'g + fg'"},{q:'נגזרת מנה',a:"(f'g - fg')/g²"},
+{q:'נגזרת √x',a:'1/(2√x)'},{q:'שרשרת',a:"f'(g(x))·g'(x)"}
+]},
+extremum:{name:'🎯 בעיות קיצון',cards:[
+{q:'שלבי פתרון',a:"1)הגדר x  2)בטא הכל ב-x  3)פונקציה  4)f'=0  5)וודא קיצון  6)ענה"},
+{q:'מספרים סכומם 14, מכפלה מקס',a:'7 ו-7'},
+{q:'איך לוודא מקסימום',a:"f''<0 או סימני f': + לפני, - אחרי"},
+{q:'מקסימום סימני נגזרת',a:'+ לפני, - אחרי'},
+{q:'מינימום סימני נגזרת',a:'- לפני, + אחרי'}
+]},
+func_inv:{name:'🔍 חקירת פונקציה',cards:[
+{q:'6 סעיפי חקירה',a:'תחום, חיתוך, אסימפטוטות, קיצון, עלייה/ירידה, סרטוט'},
+{q:'תחום הגדרה - מתי בעיה',a:'מכנה=0, שורש זוגי של שלילי'},
+{q:'אסימפטוטה אנכית',a:'x שמאפס מכנה אך לא מונה'},
+{q:'אסימפטוטה אופקית m<n',a:'y=0'},
+{q:'אופקית m=n',a:'y = יחס מקדמים ראשיים a/b'},
+{q:'אופקית m>n',a:'אין'},
+{q:'תחום √f(x)',a:'f(x) ≥ 0'},{q:'תחום 1/√f(x)',a:'f(x) > 0 (חזק)'},
+{q:"נגזרת √f(x)",a:"f'(x)/(2√f(x))"}
+]}
+};
+
+const problems=[
+{topic:'trig',title:'משולש ישר זווית',q:'יתר=12, זווית 40°. הניצב שמול הזווית?',sol:'sin 40°=a/12 → a=12·0.643 ≈ <b>7.71</b>'},
+{topic:'trig',title:'ערכים מיוחדים',q:'sin 30° + cos 60°',sol:'½ + ½ = <b>1</b>'},
+{topic:'trig',title:'זהות',q:'הוכח: tan α · cos α = sin α',sol:'(sin/cos) · cos = <b>sin α ✓</b>'},
+{topic:'trig',title:'מעגל היחידה',q:'sin 150°',sol:'150°=180°−30°, QII, sin+. sin 150°=sin 30°=<b>½</b>'},
+{topic:'trig',title:'סכום זוויות',q:'sin 75° (75°=45°+30°)',sol:'sin 45 cos 30 + cos 45 sin 30 = <b>(√6+√2)/4</b>'},
+{topic:'trig',title:'זווית כפולה',q:'sin α=3/5 חדה. sin 2α?',sol:'cos α=4/5. sin 2α=2·(3/5)·(4/5)=<b>24/25</b>'},
+{topic:'trig',title:'משוואה',q:'2 sin x=1 ב-[0°,360°]',sol:'sin x=½. x=30° או 150°. <b>{30°,150°}</b>'},
+{topic:'trig',title:'סינוסים',q:'∠A=60°, ∠B=70°, a=10. מצא b',sol:'b=10·sin70/sin60 ≈ <b>10.85</b>'},
+{topic:'trig',title:'קוסינוסים',q:'a=5, b=7, ∠C=60°. c?',sol:'c²=25+49−35=39. c=<b>√39≈6.24</b>'},
+{topic:'trig',title:'שטח',q:'צלעות 8,10, זווית 30°. שטח?',sol:'S=½·8·10·sin30°=<b>20 סמ"ר</b>'},
+{topic:'circle',title:'זווית היקפית',q:'מרכזית=80°. היקפית על אותה קשת?',sol:'<b>40°</b> (חצי מהמרכזית)'},
+{topic:'circle',title:'תאלס',q:'משולש חסום, צלע=קוטר. הזווית מולו?',sol:'<b>90°</b>'},
+{topic:'circle',title:'מרובע חסום',q:'∠A=110°. ∠C נגדית?',sol:'180°−110°=<b>70°</b>'},
+{topic:'circle',title:'משיק',q:'נקודה במרחק 13 ממרכז, רדיוס 5. אורך משיק?',sol:'√(169−25)=√144=<b>12</b>'},
+{topic:'circle',title:'שני משיקים',q:'אחד=8. השני?',sol:'<b>8</b> (שני משיקים מנקודה=שווים)'},
+{topic:'circle',title:'מיתר',q:'מיתר 16, רדיוס 10. מרחק מהמרכז?',sol:'אנך חוצה: √(100−64)=<b>6</b>'},
+{topic:'calc',title:'נגזרת',q:"f(x)=3x²−5x+2. f'?",sol:"f'(x) = <b>6x−5</b>"},
+{topic:'calc',title:'קיצון',q:'f(x)=x³−3x. קיצון?',sol:"f'=3x²−3=0 → x=±1. <b>max(−1,2), min(1,−2)</b>"},
+{topic:'calc',title:'גרף נגזרת',q:'מקסימום ב-x=2. סימן נגזרת?',sol:"לפני: f'>0, אחרי: f'<0. <b>חוצה מ+ ל−</b>"},
+{topic:'calc',title:'בעיית קיצון',q:'מספרים סכומם 20. מכפלה מקס?',sol:'x(20−x). f′=20−2x=0 → x=10, y=10. <b>100</b>'},
+{topic:'calc',title:'תחום',q:'f=1/(x²−4)',sol:'<b>x≠±2</b>'},
+{topic:'calc',title:'אסימפטוטות',q:'f=(2x+1)/(x−3)',sol:'אנכית <b>x=3</b>, אופקית <b>y=2</b>'},
+{topic:'calc',title:'נגזרת מנה',q:'f=x/(x+1)',sol:"((x+1)−x)/(x+1)² = <b>1/(x+1)²</b>"},
+{topic:'calc',title:'נגזרת שורש',q:'√(x²+1)',sol:'2x/(2√(x²+1)) = <b>x/√(x²+1)</b>'},
+{topic:'calc',title:'תחום שורש',q:'√(x−2)',sol:'<b>x≥2</b>'},
+{topic:'calc',title:'אסימפטוטה',q:'(3x²+1)/(x²−5)',sol:'דרגות שוות. <b>y=3</b>'}
+];
+
+const topics={trig:'טריגונומטריה',circle:'מעגל',calc:'חדו"א'};
+const LESSON_NAMES={1:'📐 משולש ישר',2:'📜 זהויות',3:'🔓 משוואות',4:'🔺 במישור',5:'⭕ מעגל',6:'📈 נגזרות',7:'🎯 קיצון',8:'🔍 חקירה'};
+
+/* ===== TOAST ===== */
+function toast(msg, type){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.className='toast '+(type||'');
+  setTimeout(()=>t.classList.add('show'),10);
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+/* ===== PERSISTENCE - EXPORT/IMPORT ===== */
+function exportProgress(){
+  try{
+    const data={meta:{exported:new Date().toISOString(),version:1}};
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i);
+      data[k]=localStorage.getItem(k);
+    }
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;
+    a.download='math806_'+new Date().toISOString().slice(0,10)+'.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast('✅ ההתקדמות נשמרה לקובץ','success');
+  }catch(e){toast('שגיאה בשמירה: '+e.message,'error')}
+}
+function importProgress(event){
+  const file=event.target.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const data=JSON.parse(e.target.result);
+      if(!confirm('זה ידרוס את ההתקדמות הנוכחית. להמשיך?')){event.target.value='';return;}
+      Object.entries(data).forEach(([k,v])=>{
+        if(k==='meta')return;
+        localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v));
+      });
+      toast('✅ ההתקדמות נטענה - מרענן...','success');
+      setTimeout(()=>location.reload(),800);
+    }catch(err){toast('קובץ לא תקין: '+err.message,'error')}
+  };
+  reader.readAsText(file);
+}
+window.exportProgress=exportProgress;window.importProgress=importProgress;
+
+/* ===== WAKE LOCK ===== */
+let wakeLock=null;
+async function toggleWakeLock(){
+  const btn=document.getElementById('wl-btn');
+  if(wakeLock){
+    try{await wakeLock.release()}catch(e){}
+    wakeLock=null;
+    btn.textContent='☀️';btn.classList.remove('on');btn.title='שמור מסך דולק';
+    toast('מסך יכבה רגיל');
+  }else{
+    if(!('wakeLock' in navigator)){toast('המכשיר/דפדפן לא תומך','error');return;}
+    try{
+      wakeLock=await navigator.wakeLock.request('screen');
+      btn.textContent='🔆';btn.classList.add('on');btn.title='מסך דולק - לחץ לבטל';
+      toast('✅ מסך יישאר דולק','success');
+      wakeLock.addEventListener('release',()=>{
+        wakeLock=null;
+        btn.textContent='☀️';btn.classList.remove('on');
+      });
+    }catch(e){toast('שגיאה: '+e.message,'error')}
+  }
+}
+window.toggleWakeLock=toggleWakeLock;
+document.addEventListener('visibilitychange',async()=>{
+  if(wakeLock===null&&document.visibilityState==='visible'){
+    const btn=document.getElementById('wl-btn');
+    if(btn&&btn.classList.contains('on')){
+      try{wakeLock=await navigator.wakeLock.request('screen');}catch(e){}
+    }
+  }
+});
+
+/* ===== WEB SHARE ===== */
+async function shareProgress(){
+  let total=0,done=0,due=0,lessons=0;
+  plan.forEach((d,di)=>d.tasks.forEach((_,ti)=>{total++;if(localStorage.getItem('task_'+di+'_'+ti)==='1')done++}));
+  Object.keys(decks).forEach(k=>{due+=getDueCards(k).length});
+  for(let i=1;i<=8;i++)if(localStorage.getItem('lesson_done_'+i)==='1')lessons++;
+  const txt='📚 מתמטיקה 806 - התקדמות שלי:\n✅ '+done+'/'+total+' משימות\n📖 '+lessons+'/8 נושאים שלמדתי\n🎴 '+due+' כרטיסיות לחזור';
+  if(navigator.share){
+    try{await navigator.share({title:'מתמטיקה 806',text:txt});}catch(e){}
+  }else{
+    try{await navigator.clipboard.writeText(txt);toast('הועתק ללוח','success');}
+    catch(e){alert(txt)}
+  }
+}
+window.shareProgress=shareProgress;
+
+/* ===== STORAGE PERSISTENCE ===== */
+if(navigator.storage&&navigator.storage.persist){
+  navigator.storage.persist().then(g=>console.log('Persistent storage:',g));
+}
+
+/* ===== SERVICE WORKER ===== */
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg=>console.log('SW registered:',reg.scope))
+      .catch(err=>console.log('SW failed:',err));
+  });
+}
+
+/* ===== COUNTDOWN ===== */
+function updateCountdown(){
+  const diff=Math.ceil((EXAM_DATE-TODAY)/DAY_MS);
+  const el=document.getElementById('countdown');
+  el.innerHTML=diff>0?'⏳ נשארו <b>'+diff+'</b> ימים':diff===0?'🎯 <b>היום!</b>':'עבר';
+  const d=document.getElementById('dash-days');if(d)d.textContent=diff>0?diff:0;
+}
+updateCountdown();
+
+/* ===== TABS ===== */
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>switchTab(t.dataset.tab));
+function switchTab(name){
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));
+  document.querySelectorAll('section').forEach(x=>x.classList.toggle('active',x.id===name));
+  if(name==='interactive'&&!window.jxgInited){setTimeout(initJSXGraph,100);window.jxgInited=true;}
+  if(name==='learn')renderLearnOverview();
+}
+window.switchTab=switchTab;
+
+/* ===== LESSONS ===== */
+function toggleLesson(id){
+  const body=document.getElementById('lbody-'+id);
+  const arr=document.getElementById('larr-'+id);
+  const isOpen=body.classList.contains('open');
+  body.classList.toggle('open',!isOpen);
+  arr.classList.toggle('open',!isOpen);
+  if(!isOpen)localStorage.setItem('lesson_viewed_'+id,'1');
+}
+function markLessonDone(id,el){
+  if(event.target.tagName==='INPUT')return;
+  const cb=document.getElementById('ldone-'+id);
+  cb.checked=!cb.checked;
+  localStorage.setItem('lesson_done_'+id,cb.checked?'1':'0');
+  const status=document.getElementById('lstatus-'+id);
+  status.textContent=cb.checked?'✓ נלמד':'חדש';
+  status.classList.toggle('done',cb.checked);
+  document.getElementById('lcard-'+id).classList.toggle('done',cb.checked);
+  el.classList.toggle('checked',cb.checked);
+  renderLearnOverview();updateDashboard();
+}
+window.toggleLesson=toggleLesson;window.markLessonDone=markLessonDone;
+
+function renderLearnOverview(){
+  const cont=document.getElementById('learn-overview');
+  if(!cont)return;
+  let html='';
+  for(let i=1;i<=8;i++){
+    const done=localStorage.getItem('lesson_done_'+i)==='1';
+    const viewed=localStorage.getItem('lesson_viewed_'+i)==='1';
+    const status=done?'✓ נלמד':viewed?'נפתח':'חדש';
+    html+='<div class="lov '+(done?'done':'')+'" onclick="switchTab(\'learn\');setTimeout(()=>{toggleLesson('+i+');document.getElementById(\'lcard-'+i+'\').scrollIntoView({behavior:\'smooth\',block:\'start\'})},100)">'+
+      '<div class="lov-icon">'+LESSON_NAMES[i].split(' ')[0]+'</div>'+
+      '<div class="lov-name">'+LESSON_NAMES[i].split(' ').slice(1).join(' ')+'</div>'+
+      '<div class="lov-status">'+status+'</div></div>';
+  }
+  cont.innerHTML=html;
+}
+
+function initLessons(){
+  for(let i=1;i<=8;i++){
+    const done=localStorage.getItem('lesson_done_'+i)==='1';
+    const cb=document.getElementById('ldone-'+i);
+    if(cb){
+      cb.checked=done;
+      const status=document.getElementById('lstatus-'+i);
+      if(status){status.textContent=done?'✓ נלמד':'חדש';status.classList.toggle('done',done)}
+      document.getElementById('lcard-'+i).classList.toggle('done',done);
+      cb.parentElement.classList.toggle('checked',done);
+    }
+  }
+  renderLearnOverview();
+}
+
+/* ===== SM-2 SRS ===== */
+function getSrs(deck,ci){
+  const key='srs_'+deck+'_'+ci;
+  const s=localStorage.getItem(key);
+  if(s){try{return JSON.parse(s)}catch(e){}}
+  return{ef:2.5,interval:0,reps:0,due:Date.now()};
+}
+function saveSrs(deck,ci,srs){localStorage.setItem('srs_'+deck+'_'+ci,JSON.stringify(srs));}
+function sm2(srs,quality){
+  const q=quality===1?1:quality===2?3:quality===3?4:5;
+  if(q>=3){
+    if(srs.reps===0)srs.interval=1;
+    else if(srs.reps===1)srs.interval=quality===2?3:6;
+    else srs.interval=Math.round(srs.interval*srs.ef);
+    srs.reps++;
+  }else{srs.reps=0;srs.interval=0;}
+  srs.ef=Math.max(1.3,srs.ef+(0.1-(5-q)*(0.08+(5-q)*0.02)));
+  srs.due=Date.now()+srs.interval*DAY_MS;
+  return srs;
+}
+function getDueCards(deckKey){
+  const now=Date.now();
+  return decks[deckKey].cards.map((_,i)=>i).filter(i=>getSrs(deckKey,i).due<=now);
+}
+
+/* ===== PLAN ===== */
+function renderPlan(){
+  const todayStr=TODAY.toISOString().slice(0,10);
+  let html='',currentPhase='';
+  plan.forEach((d,di)=>{
+    if(d.phase!==currentPhase){
+      currentPhase=d.phase;
+      const pl=d.phase==='home'?'🏠 שלב 1 - בית (14-22.5)':d.phase==='abroad'?'✈️ שלב 2 - חו"ל (23.5-5.6) ~שעה ביום':'🔥 שלב 3 - ספרינט אחרון (6-9.6)';
+      html+='<div class="phase-header '+d.phase+'">'+pl+'</div>';
+    }
+    const isToday=d.date===todayStr,isPast=new Date(d.date)<TODAY;
+    const bc=d.type==='physics'?'physics':d.type==='exam'?'exam':d.type==='abroad'?'abroad':d.phase==='sprint'?'sprint':'';
+    const tHtml=d.tasks.map((t,ti)=>{
+      const k='task_'+di+'_'+ti,done=localStorage.getItem(k)==='1';
+      return '<label class="task '+(done?'done':'')+'"><input type="checkbox" '+(done?'checked':'')+' onchange="toggleTask(\''+k+'\',this)"><span>'+t+'</span></label>';
+    }).join('');
+    const total=d.tasks.length,dc=d.tasks.filter((_,ti)=>localStorage.getItem('task_'+di+'_'+ti)==='1').length;
+    const pct=total?(dc/total*100):0;
+    html+='<div class="day '+(isToday?'today':'')+'" style="opacity:'+(isPast&&!isToday?0.65:1)+'">'+
+      '<div class="day-header"><div class="day-title">'+d.label+(isToday?' ← היום':'')+'</div><div class="day-badge '+bc+'">'+d.badge+'</div></div>'+
+      tHtml+
+      '<div class="progress-bar"><div class="progress-fill" style="width:'+pct+'%"></div></div></div>';
+  });
+  document.getElementById('days').innerHTML=html;
+}
+function toggleTask(k,el){
+  localStorage.setItem(k,el.checked?'1':'0');
+  el.parentElement.classList.toggle('done',el.checked);
+  renderPlan();updateDashboard();
+}
+window.toggleTask=toggleTask;
+
+/* ===== DASHBOARD ===== */
+function updateDashboard(){
+  const todayStr=TODAY.toISOString().slice(0,10);
+  const tp=plan.find(d=>d.date===todayStr);
+  if(tp){
+    const di=plan.indexOf(tp);
+    document.getElementById('today-tasks').innerHTML=tp.tasks.map((t,ti)=>{
+      const k='task_'+di+'_'+ti,done=localStorage.getItem(k)==='1';
+      return '<label class="task '+(done?'done':'')+'"><input type="checkbox" '+(done?'checked':'')+' onchange="toggleTask(\''+k+'\',this)"><span>'+t+'</span></label>';
+    }).join('');
+  }else document.getElementById('today-tasks').innerHTML='<div class="tip">אין משימות להיום</div>';
+  let total=0,done=0;
+  plan.forEach((d,di)=>d.tasks.forEach((_,ti)=>{total++;if(localStorage.getItem('task_'+di+'_'+ti)==='1')done++}));
+  document.getElementById('dash-progress').textContent=done+'/'+total;
+  let due=0;Object.keys(decks).forEach(k=>{due+=getDueCards(k).length});
+  document.getElementById('dash-due').textContent=due;
+  let lessonsDone=0;for(let i=1;i<=8;i++)if(localStorage.getItem('lesson_done_'+i)==='1')lessonsDone++;
+  document.getElementById('dash-lessons').textContent=lessonsDone+'/8';
+}
+
+/* ===== FLASHCARDS ===== */
+let currentDeck='right_triangle',currentCard=0,isFront=true;
+function renderDeckPicker(){
+  document.getElementById('deckPicker').innerHTML=Object.entries(decks).map(([k,v])=>{
+    const dc=getDueCards(k).length;
+    return '<button class="deck-btn '+(k===currentDeck?'active':'')+'" onclick="selectDeck(\''+k+'\')">'+v.name+(dc>0?' <span class="due-badge">'+dc+'</span>':'')+'</button>';
+  }).join('');
+}
+function selectDeck(k){currentDeck=k;currentCard=0;isFront=true;renderDeckPicker();renderCard();}
+window.selectDeck=selectDeck;
+function renderCard(){
+  const deck=decks[currentDeck];if(!deck)return;
+  const due=getDueCards(currentDeck);
+  if(due.length===0){
+    document.getElementById('flashcardArea').innerHTML='<div class="card" style="text-align:center;padding:3rem 1rem">'+
+      '<h3 style="color:var(--success)">✅ אין כרטיסיות לחזרה היום</h3>'+
+      '<p style="color:var(--text-muted);margin-top:0.5rem">SRS מתזמן לעתיד. נסה ערימה אחרת.</p>'+
+      '<button class="fc-flip-btn" onclick="forceReviewAll()" style="margin-top:1rem">חזור על הכל בכל זאת</button></div>';
+    return;
+  }
+  if(!due.includes(currentCard))currentCard=due[0];
+  const card=deck.cards[currentCard];
+  const srs=getSrs(currentDeck,currentCard);
+  document.getElementById('flashcardArea').innerHTML=
+    '<div class="flashcard" onclick="flipCard()">'+
+    '<div class="label" style="color:'+(isFront?'var(--text-muted)':'var(--success)')+'">'+(isFront?'שאלה':'תשובה')+'</div>'+
+    '<div class="stats">EF:'+srs.ef.toFixed(1)+' · חזרות:'+srs.reps+'</div>'+
+    '<div class="content">'+(isFront?card.q:'<div class="formula">'+card.a+'</div>')+'</div></div>'+
+    '<div class="fc-controls">'+(isFront?
+      '<button class="fc-flip-btn" onclick="flipCard()">הצג תשובה (רווח)</button>':
+      '<button class="fc-btn again" onclick="rateCard(1)">שכחתי<small>היום</small></button>'+
+      '<button class="fc-btn hard" onclick="rateCard(2)">קשה<small>3 ימים</small></button>'+
+      '<button class="fc-btn good" onclick="rateCard(3)">טוב<small>SRS</small></button>'+
+      '<button class="fc-btn easy" onclick="rateCard(4)">קל<small>SRS+</small></button>')+'</div>'+
+    '<div class="fc-counter">'+(due.indexOf(currentCard)+1)+' / '+due.length+' (לחזרה היום)</div>';
+}
+function flipCard(){isFront=!isFront;renderCard();}
+function rateCard(quality){
+  let srs=getSrs(currentDeck,currentCard);
+  srs=sm2(srs,quality);
+  saveSrs(currentDeck,currentCard,srs);
+  isFront=true;
+  const due=getDueCards(currentDeck);
+  if(due.length>0)currentCard=due[0];
+  renderDeckPicker();renderCard();updateDashboard();
+}
+function forceReviewAll(){
+  decks[currentDeck].cards.forEach((_,i)=>{const s=getSrs(currentDeck,i);s.due=0;saveSrs(currentDeck,i,s);});
+  currentCard=0;isFront=true;renderCard();renderDeckPicker();
+}
+window.flipCard=flipCard;window.rateCard=rateCard;window.forceReviewAll=forceReviewAll;
+
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('flashcards').classList.contains('active'))return;
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+  if(e.key===' '){e.preventDefault();flipCard();}
+  else if(!isFront){if(e.key==='1')rateCard(1);else if(e.key==='2')rateCard(2);else if(e.key==='3')rateCard(3);else if(e.key==='4')rateCard(4);}
+});
+
+/* ===== PRACTICE ===== */
+let practiceFilter='all';
+function renderPracticeFilter(){
+  const opts=[['all','כל הנושאים (interleaved)'],['trig','טריגונומטריה'],['circle','מעגל'],['calc','חדו"א']];
+  document.getElementById('practiceFilter').innerHTML=opts.map(o=>'<button class="filter-pill '+(o[0]===practiceFilter?'active':'')+'" onclick="setFilter(\''+o[0]+'\')">'+o[1]+'</button>').join('');
+}
+function setFilter(f){practiceFilter=f;renderPracticeFilter();renderProblems();}
+window.setFilter=setFilter;
+function renderProblems(){
+  let list=problems;
+  if(practiceFilter!=='all')list=problems.filter(p=>p.topic===practiceFilter);
+  if(practiceFilter==='all')list=[...list].sort(()=>Math.random()-0.5);
+  document.getElementById('problems').innerHTML=list.map((p,i)=>
+    '<div class="problem"><div class="problem-title"><span class="problem-topic">'+topics[p.topic]+'</span>'+(i+1)+'. '+p.title+'</div>'+
+    '<div class="problem-q">'+p.q+'</div>'+
+    '<button class="show-sol" onclick="toggleSol(this)">הצג פתרון</button>'+
+    '<div class="solution"><b>פתרון:</b> '+p.sol+'</div></div>').join('');
+}
+function toggleSol(btn){
+  const s=btn.nextElementSibling;
+  s.classList.toggle('show');
+  btn.textContent=s.classList.contains('show')?'הסתר פתרון':'הצג פתרון';
+}
+window.toggleSol=toggleSol;
+
+/* ===== CHEATSHEET FILTER ===== */
+let cheatFilter='all';
+function renderCheatFilter(){
+  const opts=[['all','הכל'],['trig','טריגונומטריה'],['circle','מעגל'],['calc','חדו"א']];
+  document.getElementById('cheatsheetFilter').innerHTML=opts.map(o=>'<button class="filter-pill '+(o[0]===cheatFilter?'active':'')+'" onclick="setCheatFilter(\''+o[0]+'\')">'+o[1]+'</button>').join('');
+}
+function setCheatFilter(f){
+  cheatFilter=f;renderCheatFilter();
+  document.querySelectorAll('#cheatsheet .card').forEach(c=>{c.style.display=(f==='all'||c.dataset.topic===f)?'':'none'});
+}
+window.setCheatFilter=setCheatFilter;
+
+/* ===== MOCK EXAM ===== */
+let mockTimerInterval=null,mockProblemList=[];
+function startMockExam(){
+  mockProblemList=[...problems].sort(()=>Math.random()-0.5).slice(0,10);
+  document.getElementById('mockExamArea').style.display='block';
+  document.getElementById('mockProblems').innerHTML=mockProblemList.map((p,i)=>
+    '<div class="problem"><div class="problem-title">שאלה '+(i+1)+' <span class="problem-topic">'+topics[p.topic]+'</span></div>'+
+    '<div class="problem-q">'+p.q+'</div>'+
+    '<textarea style="width:100%;min-height:80px;background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:0.5rem;color:var(--text);font-family:inherit;margin-top:0.5rem" placeholder="רשום פתרון..."></textarea></div>').join('');
+  let r=90*60;const disp=document.getElementById('mockTime');
+  if(mockTimerInterval)clearInterval(mockTimerInterval);
+  mockTimerInterval=setInterval(()=>{
+    r--;const m=Math.floor(r/60),s=r%60;
+    disp.textContent=m+':'+String(s).padStart(2,'0');
+    if(r<=0){clearInterval(mockTimerInterval);alert('הזמן עבר!');endMockExam();}
+  },1000);
+}
+function endMockExam(){
+  if(mockTimerInterval)clearInterval(mockTimerInterval);
+  document.getElementById('mockProblems').innerHTML+='<hr><h3>פתרונות</h3>'+mockProblemList.map((p,i)=>
+    '<div class="problem"><div class="problem-title">שאלה '+(i+1)+' <span class="problem-topic">'+topics[p.topic]+'</span></div>'+
+    '<div class="problem-q">'+p.q+'</div>'+
+    '<div class="solution show"><b>פתרון:</b> '+p.sol+'</div></div>').join('');
+}
+window.startMockExam=startMockExam;window.endMockExam=endMockExam;
+
+/* ===== JSXGRAPH ===== */
+function initJSXGraph(){
+  if(typeof JXG==='undefined'){
+    document.getElementById('unitCircleBox').innerHTML='<div style="padding:2rem;text-align:center;color:#888">JSXGraph לא נטען (אין אינטרנט?). שאר האפליקציה עובדת.</div>';
+    return;
+  }
+  try{
+    const b1=JXG.JSXGraph.initBoard('unitCircleBox',{boundingbox:[-1.7,1.5,1.7,-1.5],axis:true,showCopyright:false,showNavigation:false});
+    b1.create('circle',[[0,0],1],{strokeColor:'#60a5fa',strokeWidth:2});
+    const P=b1.create('point',[Math.cos(Math.PI/6),Math.sin(Math.PI/6)],{name:'P',size:5,color:'#3b82f6'});
+    P.on('drag',()=>{const r=Math.sqrt(P.X()**2+P.Y()**2);if(r>0)P.moveTo([P.X()/r,P.Y()/r],0);});
+    b1.create('segment',[[0,0],P],{strokeColor:'#a855f7',strokeWidth:2});
+    b1.create('segment',[[()=>P.X(),0],P],{strokeColor:'#34d399',strokeWidth:2,dash:2});
+    b1.create('segment',[[0,0],[()=>P.X(),0]],{strokeColor:'#fbbf24',strokeWidth:2,dash:2});
+    function upd(){
+      const x=P.X(),y=P.Y();let a=Math.atan2(y,x)*180/Math.PI;if(a<0)a+=360;
+      const t=Math.abs(x)<0.0001?'∞':(y/x).toFixed(3);
+      const q=a<90?'I':a<180?'II':a<270?'III':'IV';
+      document.getElementById('uc-angle').textContent=a.toFixed(1)+'°';
+      document.getElementById('uc-sin').textContent=y.toFixed(3);
+      document.getElementById('uc-cos').textContent=x.toFixed(3);
+      document.getElementById('uc-tan').textContent=t;
+      document.getElementById('uc-quad').textContent=q;
+    }
+    P.on('drag',upd);upd();
+  }catch(e){console.error(e)}
+  try{
+    const b2=JXG.JSXGraph.initBoard('rightTriangleBox',{boundingbox:[-1,5,8,-1],axis:false,showCopyright:false,showNavigation:false});
+    const A=b2.create('point',[0,0],{name:'A',color:'#60a5fa',fixed:true});
+    const B=b2.create('point',[5,0],{name:'B',color:'#60a5fa'});
+    const C=b2.create('point',[5,3],{name:'C',color:'#60a5fa'});
+    C.on('drag',()=>C.moveTo([B.X(),Math.max(0.5,C.Y())],0));
+    B.on('drag',()=>{B.moveTo([Math.max(1,B.X()),0],0);C.moveTo([B.X(),C.Y()],0);});
+    b2.create('polygon',[A,B,C],{fillColor:'rgba(96,165,250,0.1)',borders:{strokeColor:'#60a5fa'}});
+    b2.create('angle',[B,A,C],{name:'α',radius:0.8,fillColor:'#fbbf24',strokeColor:'#fbbf24'});
+    b2.create('text',[0.5,4.5,()=>{
+      const adj=B.X(),opp=C.Y(),hyp=Math.sqrt(adj*adj+opp*opp);
+      const sn=(opp/hyp).toFixed(3),cs=(adj/hyp).toFixed(3),tn=(opp/adj).toFixed(3);
+      const ang=(Math.atan2(opp,adj)*180/Math.PI).toFixed(1);
+      return'α='+ang+'°  sin='+sn+'  cos='+cs+'  tan='+tn;
+    }],{fontSize:13,color:'#3b82f6'});
+  }catch(e){console.error(e)}
+  try{
+    const b3=JXG.JSXGraph.initBoard('derivBox',{boundingbox:[-5,15,5,-15],axis:true,showCopyright:false,showNavigation:true});
+    const sa=b3.create('slider',[[-4.5,12],[-1.5,12],[-3,1,3]],{name:'a',snapWidth:0.1});
+    const sb=b3.create('slider',[[-4.5,10],[-1.5,10],[-5,0,5]],{name:'b',snapWidth:0.5});
+    b3.create('functiongraph',[x=>sa.Value()*x*x*x+sb.Value()*x],{strokeColor:'#3b82f6',strokeWidth:2});
+    b3.create('functiongraph',[x=>3*sa.Value()*x*x+sb.Value()],{strokeColor:'#34d399',strokeWidth:2});
+    b3.create('text',[2,13,"f(x)=ax³+bx · f'(x)=3ax²+b"],{fontSize:13,color:'#94a3b8'});
+    b3.create('text',[-4.5,-13,"כחול: f  ·  ירוק: f'"],{fontSize:13,color:'#94a3b8'});
+  }catch(e){console.error(e)}
+}
+
+/* ===== INIT ===== */
+renderPlan();updateDashboard();renderDeckPicker();renderCard();renderPracticeFilter();renderProblems();renderCheatFilter();initLessons();
+</script>
+</body>
+</html>

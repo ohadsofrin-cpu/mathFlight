@@ -1,0 +1,55 @@
+{
+  "name": "מתמטיקה 806 - לימוד אינטראקטיבי",
+  "short_name": "מתמטיקה 806",
+  "description": "אפליקציית לימוד למבחן מתמטיקה 806: טריגונומטריה, מעגל, חדו\"א — עם שיעורים, כרטיסיות חכמות (SM-2), ותרגול",
+  "start_url": "./trig_study.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "lang": "he",
+  "dir": "rtl",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='32' fill='%230f172a'/><text x='96' y='135' font-size='120' text-anchor='middle' fill='%2360a5fa' font-family='Arial' font-weight='bold'>π</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='80' fill='%230f172a'/><text x='256' y='360' font-size='320' text-anchor='middle' fill='%2360a5fa' font-family='Arial' font-weight='bold'>π</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' fill='%230f172a'/><text x='256' y='360' font-size='280' text-anchor='middle' fill='%2360a5fa' font-family='Arial' font-weight='bold'>π</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "לימוד",
+      "short_name": "לימוד",
+      "description": "שיעורים על 8 הנושאים",
+      "url": "./trig_study.html#learn"
+    },
+    {
+      "name": "כרטיסיות",
+      "short_name": "כרטיסיות",
+      "description": "כרטיסיות SM-2",
+      "url": "./trig_study.html#flashcards"
+    },
+    {
+      "name": "תרגול",
+      "short_name": "תרגול",
+      "description": "27 בעיות תרגול",
+      "url": "./trig_study.html#practice"
+    }
+  ]
+}
